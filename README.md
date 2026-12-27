@@ -12,7 +12,7 @@
   <a href="https://www.mdui.org"><strong>https://www.mdui.org</strong></a>
   <br/>
 
-> I am developing mdui v3 based on the M3 Expressive specification. You can follow the mdui v3 development progress [here](https://github.com/users/zdhxiong/projects/9/views/1). During this period, mdui v2 will continue to be updated for bug fixes and new features.
+> Because mdui is no longer being actively maintained, many md3e features are not included in original mdui. So I forked it and try to add other projects' components into this.
 
   <br/>
   <a href="https://www.npmjs.com/package/mdui">
