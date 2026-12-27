@@ -12,7 +12,7 @@
   <a href="https://www.mdui.org"><strong>https://www.mdui.org</strong></a>
   <br/>
 
-> Because mdui is no longer being actively maintained, many md3e features are not included in original mdui. So I forked it and try to add other projects' components into this.
+> Because mdui is not being actively maintained, many md3e features are not included in original mdui. So I forked it and try to add other projects' components into this.
 
   <br/>
   <a href="https://www.npmjs.com/package/mdui">
