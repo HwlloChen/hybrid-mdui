@@ -153,6 +153,7 @@
   <script type="module">
     import '../../packages/mdui/mdui.css';
     import '../../packages/mdui/components/card.js';
+    import '../../packages/mdui/components/color-picker.js';
     import '../../packages/mdui/components/button.js';
     import '../../packages/mdui/components/button-icon.js';
     import '../../packages/mdui/components/avatar.js';
@@ -292,9 +293,9 @@
 
     <div class="settings">
       <mdui-switch class="settings-item" id="change-dark-mode"></mdui-switch>
-      <label class="settings-item">全局主题：<input type="color" id="change-theme-global" /></label>
-      <label class="settings-item">demo主题：<input type="color" id="change-theme-demo" /></label>
-      <label class="settings-item">第一张卡片主题：<input type="color" id="change-theme-card" /></label>
+      <mdui-color-picker class="settings-item" label="全局主题" id="change-theme-global"></mdui-color-picker>
+      <mdui-color-picker class="settings-item" label="demo主题" id="change-theme-demo"></mdui-color-picker>
+      <mdui-color-picker class="settings-item" label="第一张卡片主题" id="change-theme-card"></mdui-color-picker>
       <input class="settings-item" type="file" accept="image/png, image/jpeg" id="change-theme-from-image" />
     </div>
   </div>

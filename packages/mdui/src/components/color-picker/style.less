@@ -1,0 +1,65 @@
+:host {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  .border(1, solid, outline-variant);
+}
+
+.panel {
+  width: min(280px, calc(100vw - 56px));
+  max-height: calc(100dvh - 24px);
+  padding: 16px;
+  overflow: auto;
+  .shape-corner(large);
+  .background-color(surface-container);
+  .color(on-surface);
+  .elevation(3);
+}
+
+.plane {
+  position: relative;
+  height: 150px;
+  background-image: linear-gradient(to top, black, transparent), linear-gradient(to right, white, transparent);
+  cursor: crosshair;
+  touch-action: none;
+  .shape-corner(small);
+}
+
+.plane:focus-visible {
+  outline: 2px solid rgb(var(--mdui-color-primary));
+  outline-offset: 4px;
+}
+
+.cursor {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #0006;
+  pointer-events: none;
+}
+
+mdui-slider {
+  display: block;
+  margin: 8px 0;
+}
+
+mdui-slider::part(track-inactive) {
+  background: linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red);
+}
+
+mdui-slider::part(track-active) {
+  background: transparent;
+}

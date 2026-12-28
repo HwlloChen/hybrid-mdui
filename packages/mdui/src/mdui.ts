@@ -8,6 +8,7 @@ export * from './components/button-icon.js';
 export * from './components/card.js';
 export * from './components/checkbox.js';
 export * from './components/chip.js';
+export * from './components/color-picker.js';
 export * from './components/circular-progress.js';
 export * from './components/collapse/collapse.js';
 export * from './components/collapse/collapse-item.js';

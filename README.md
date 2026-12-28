@@ -43,6 +43,25 @@
 
 ## Docs
 
+The hybrid-mdui documentation site uses the local component build and the Markdown files in `docs/zh-cn` and `docs/en`. With Node.js 22+ and pnpm 10+, run the following from a fresh checkout.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build:jq
+pnpm run build:shared
+pnpm run build:icons-shared
+pnpm run build:mdui-dev
+pnpm run docs
+```
+
+Open the Vite root page. Use `pnpm run dev-only` to also watch component sources, or `pnpm run docs:build` to generate the static site in `dist/`. Fenced `html,example` blocks run as trusted code in separate frames.
+
+### Dynamic color
+
+The component build compiles Google's [Material Color Utilities](https://github.com/material-foundation/material-color-utilities/tree/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript) into `packages/mdui/internal/mcu` with its Apache-2.0 license. The upstream npm release 0.4.0 lacks the 2026 CMF scheme. The source archive is pinned by commit and lockfile integrity. After updating the pin, run `pnpm run compile:colors` before using the TypeScript watcher.
+
+### Upstream MDUI documentation
+
 - [English](https://www.mdui.org/en/docs/2/)
 - [简体中文](https://www.mdui.org/zh-cn/docs/2/)
 

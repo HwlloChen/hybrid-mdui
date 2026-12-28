@@ -2,6 +2,14 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
 <file target-language="zh-hk" source-language="en-us" original="lit-localize-inputs" datatype="plaintext">
 <body>
+<trans-unit id="components.colorPicker.copy">
+  <source>Copy HEX color</source>
+  <target>複製 HEX 色碼</target>
+</trans-unit>
+<trans-unit id="components.colorPicker.copied">
+  <source>Copied</source>
+  <target>已複製</target>
+</trans-unit>
 <trans-unit id="components.textField.patternError">
   <source>Please match the requested format.</source>
   <target>請符合要求的格式。</target>

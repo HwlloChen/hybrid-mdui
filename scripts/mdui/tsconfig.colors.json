@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "es2021",
+    "module": "es2020",
+    "moduleResolution": "node",
+    "declaration": true,
+    "types": [],
+    "outDir": "../../packages/mdui/internal/mcu"
+  },
+  "include": ["../../node_modules/material-color-source/typescript/**/*.ts"],
+  "exclude": [
+    "../../node_modules/material-color-source/typescript/**/*_test.ts",
+    "../../node_modules/material-color-source/typescript/utils/test_utils.ts",
+    "../../node_modules/material-color-source/typescript/quantize/reference_quantizers.ts"
+  ]
+}

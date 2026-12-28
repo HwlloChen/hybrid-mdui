@@ -1,6 +1,6 @@
 # 概述
 
-让我们通过 mdui 的 CDN 和一个最简单的页面模板来开始使用 mdui。
+hybrid-mdui 基于 MDUI 2，融合其他项目的 Web Components，逐步补充 Material Design 3 Expressive 特性。下方 CDN 示例使用上游 MDUI 2，本站组件示例使用本地构建。
 
 > 你正在阅读的是 mdui 2 的文档！
 >
@@ -48,3 +48,7 @@ mdui 不依赖任何第三方库，引入上述文件后，就能正常工作了
   </body>
 </html>
 ```
+
+## 文档来源 {#sources}
+
+正文、组件示例、图标和排版沿用 [MDUI 2](https://github.com/zdhxiong/mdui/tree/v2)。hybrid-mdui 使用 [markdown-it](https://github.com/markdown-it/markdown-it) 渲染文档，自行实现导航、搜索及独立示例预览。 搜索框使用 [MDUI 文本框](/zh-cn/docs/2/components/text-field)，菜单、主题切换和代码复制使用 [MDUI 图标按钮](/zh-cn/docs/2/components/button-icon)。

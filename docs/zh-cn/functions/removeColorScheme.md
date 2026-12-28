@@ -2,6 +2,8 @@
 
 `removeColorScheme` 函数用于移除当前页面或指定元素上的配色方案。详见 [动态配色](/zh-cn/docs/2/styles/dynamic-color)。
 
+沿用 MDUI 2 的作用域清理机制，hybrid-mdui 在无动态配色时跳过清理。 [功能来源](/zh-cn/docs/2/styles/dynamic-color#sources)
+
 ## 使用方法 {#usage}
 
 按需导入函数：

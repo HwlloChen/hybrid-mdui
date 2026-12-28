@@ -2,6 +2,8 @@
 
 The `removeColorScheme` function removes the color scheme from the current page or a specified element. For more details, see [Dynamic Color](/en/docs/2/styles/dynamic-color).
 
+Based on MDUI 2 scope cleanup. hybrid-mdui skips cleanup when no dynamic scheme exists. [Implementation sources](/en/docs/2/styles/dynamic-color#sources)
+
 ## Usage {#usage}
 
 Import the function:

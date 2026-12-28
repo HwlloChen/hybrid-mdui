@@ -780,6 +780,18 @@ CSS 自定义属性的属性值为 RGB 的三个颜色使用 `,` 分隔，下面
   </tbody>
 </table>
 
+### 动态配色扩展角色 {#dynamic-roles}
+
+调用 [setColorScheme](/zh-cn/docs/2/functions/setColorScheme) 后，作用域内还提供以下角色。每个角色都有当前值及 `-light`、`-dark` 两套 RGB 值。
+
+- `--mdui-color-{primary|secondary|tertiary}-fixed`, `--mdui-color-{primary|secondary|tertiary}-fixed-dim`
+- `--mdui-color-on-{primary|secondary|tertiary}-fixed`, `--mdui-color-on-{primary|secondary|tertiary}-fixed-variant`
+- `--mdui-color-{primary|secondary|tertiary|error}-dim`
+- `--mdui-color-{primary|secondary|tertiary|error|neutral|neutral-variant}-palette-key-color`
+- `--mdui-color-surface-tint` = `--mdui-color-surface-tint-color`
+
+[角色来源与 AndroidX 参考](/zh-cn/docs/2/styles/dynamic-color#sources)
+
 ## 圆角 {#shape-corner}
 
 mdui 提供了 7 种不同大小的圆角。以下是如何使用这些圆角的 CSS 自定义属性的示例：

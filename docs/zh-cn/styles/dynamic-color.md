@@ -2,7 +2,15 @@
 
 mdui 提供了动态配色功能。只需提供一个颜色值，mdui 就能自动生成一套完整的配色方案。此外，mdui 还支持从指定的壁纸中提取主色调，并据此生成配色方案。
 
-你可以随时点击文档页面右上角的 <mdui-icon name="palette--outlined" style="vertical-align: middle"></mdui-icon> 图标，切换配色方案，查看各个组件在不同配色方案下的显示效果。
+## 试用动态配色 {#preview}
+
+点击种子色按钮，在弹出的[颜色选择器](/zh-cn/docs/2/components/color-picker)中选色，或通过「选择图片」在本地取色。用分段按钮切换手机和手表，拖动滑块调整对比度，即可比较浅色和深色效果。再次点击已选的方案或平台会保留当前选择。选择 CMF 或手表的 Content 方案时，可以指定第二个种子色。
+
+<hybrid-color-preview></hybrid-color-preview>
+
+[AndroidX](https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/androidMain/kotlin/androidx/compose/material3/DynamicTonalPalette.android.kt) 可以读取系统动态色。网页由传入的种子色生成配色，无法直接读取 Android 壁纸或系统配色。
+
+查看[方案与规范版本](/zh-cn/docs/2/functions/setColorScheme#variants)及[功能来源](#sources)。
 
 一套配色方案实际上是一组 CSS 自定义属性。mdui 组件中的颜色值都引用了这一组 CSS 自定义属性，因此可以一次性更新所有组件的配色方案。完整的 CSS 自定义属性列表请参见 [设计令牌 - 颜色](/zh-cn/docs/2/styles/design-tokens#color)。
 
@@ -28,7 +36,7 @@ setColorScheme('#0061a4', {
 });
 ```
 
-默认情况下生成的配色方案仅包含 [设计令牌 - 颜色](/zh-cn/docs/2/styles/design-tokens#color) 中所列出的颜色。你可以在第二个参数中指定 `customColors` 属性，mdui 会根据你给出的自定义颜色名和颜色值生成一组自定义颜色组。例如：
+默认生成的配色方案包含 [设计令牌 - 颜色](/zh-cn/docs/2/styles/design-tokens#color) 中所列出的颜色。你可以在第二个参数中指定 `customColors` 属性，mdui 会根据你给出的自定义颜色名和颜色值生成一组自定义颜色组。例如：
 
 ```js
 import { setColorScheme } from 'mdui/functions/setColorScheme.js';
@@ -95,3 +103,20 @@ image.src = 'image1.png';
 
 getColorFromImage(image).then((color) => setColorScheme(color));
 ```
+
+## 功能来源 {#sources}
+
+直接使用的算法来自 [Google Material Color Utilities](https://github.com/material-foundation/material-color-utilities/tree/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript) ([`e7dd2e6`](https://github.com/material-foundation/material-color-utilities/commit/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1), [Apache-2.0](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/LICENSE))。
+
+| 功能 | 来源与使用方式 |
+| --- | --- |
+| 方案、明暗模式、对比度和版本回退 | Google MCU · [DynamicScheme](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/dynamiccolor/dynamic_scheme.ts), [2025](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/dynamiccolor/color_spec_2025.ts) |
+| CMF 双种子色 | Google MCU · [SchemeCmf](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/scheme/scheme_cmf.ts), [2026](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/dynamiccolor/color_spec_2026.ts) |
+| 手表 Content 第二种子色 | Google MCU · [SchemeContent](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/scheme/scheme_content.ts) |
+| 颜色角色、固定色和色板关键色 | Google MCU · [MaterialDynamicColors](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/dynamiccolor/material_dynamic_colors.ts) |
+| 自定义颜色的色相协调 | Google MCU · [Blend.harmonize](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/blend/blend.ts) |
+| 图片量化与候选色排序 | Google MCU · [QuantizerCelebi](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/quantize/quantizer_celebi.ts), [Score](https://github.com/material-foundation/material-color-utilities/blob/e7dd2e6b54aa20d9a820aa11598a020e04ff9aa1/typescript/score/score.ts) |
+| 颜色角色的命名及使用 | 参考 AndroidX Compose Material 3 · [ColorScheme](https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ColorScheme.kt), [DynamicTonalPalette](https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/androidMain/kotlin/androidx/compose/material3/DynamicTonalPalette.android.kt) |
+| 原有函数签名、作用域和 CSS 变量约定 | 沿用[MDUI 2](https://github.com/zdhxiong/mdui/tree/v2/packages/mdui/src/functions) |
+| 多候选色 API、采样上限、嵌套主题切换与交互预览 | hybrid-mdui 自行实现 |
+| 体验页控件 | 复用 MDUI 2 的 [选择框](/zh-cn/docs/2/components/select)、[分段按钮](/zh-cn/docs/2/components/segmented-button)、[滑块](/zh-cn/docs/2/components/slider)、[按钮](/zh-cn/docs/2/components/button)和 hybrid-mdui 的[颜色选择器](/zh-cn/docs/2/components/color-picker)。保留当前选项的逻辑由 hybrid-mdui 在体验页实现，文件选择由浏览器提供。 |

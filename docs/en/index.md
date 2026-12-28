@@ -1,6 +1,6 @@
 # Introduction
 
-Let's start with a basic page template that loads mdui from a CDN.
+hybrid-mdui extends MDUI 2 with Web Components from other projects and Material Design 3 Expressive features. The CDN examples below use upstream MDUI 2. Live component examples use the local build.
 
 > You are currently reading the documentation for mdui 2!
 >
@@ -48,3 +48,7 @@ Below is the simplest page template. You can add more components and content to 
   </body>
 </html>
 ```
+
+## Documentation sources {#sources}
+
+The articles, component examples, logo and typography come from [MDUI 2](https://github.com/zdhxiong/mdui/tree/v2). hybrid-mdui renders Markdown with [markdown-it](https://github.com/markdown-it/markdown-it) and implements the navigation, search and isolated previews. Search uses the [MDUI text field](/en/docs/2/components/text-field). The menu, theme toggle and copy actions use [MDUI icon buttons](/en/docs/2/components/button-icon).

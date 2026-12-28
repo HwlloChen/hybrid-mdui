@@ -36,6 +36,16 @@ import type { TextField } from 'mdui/components/text-field.js';
 <mdui-text-field variant="outlined" label="Text Field"></mdui-text-field>
 ```
 
+`outlined` 文本框聚焦或有值时，标签会上移，顶部描边按标签宽度留出缺口。标签背景透明，放在有色或渐变背景上也能保持底色连续。试着聚焦或清空下方的文本框。
+
+```html,example
+<mdui-card variant="filled" style="display: block; padding: 24px; background: linear-gradient(110deg, rgb(var(--mdui-color-primary-container)), rgb(var(--mdui-color-surface-container)))">
+  <mdui-text-field variant="outlined" label="主题颜色" value="#6750a4" clearable></mdui-text-field>
+</mdui-card>
+```
+
+hybrid-mdui 沿用 [MDUI 2 文本框](https://github.com/zdhxiong/mdui/tree/v2/packages/mdui/src/components/text-field)的浮动标签和状态颜色，自行使用 [HTML fieldset 与 legend](https://html.spec.whatwg.org/multipage/rendering.html#the-fieldset-and-legend-elements) 的原生布局生成缺口。
+
 ### 辅助文本 {#example-helper-text}
 
 通过 `label` 属性设置文本框上方的标签文本。

@@ -1,39 +1,78 @@
-import {
-  blueFromArgb,
-  greenFromArgb,
-  redFromArgb,
-  customColor,
-  argbFromHex,
-  Scheme,
-  CorePalette,
-} from '@material/material-color-utilities';
 import { getDocument } from 'ssr-window';
 import { $ } from '@mdui/jq/$.js';
 import { unique } from '@mdui/jq/functions/unique.js';
 import '@mdui/jq/methods/addClass.js';
-import '@mdui/jq/methods/append.js';
 import '@mdui/jq/methods/get.js';
-import '@mdui/jq/methods/remove.js';
 import '@mdui/jq/methods/removeClass.js';
 import { toKebabCase } from '@mdui/jq/shared/helper.js';
-import type { Theme } from './theme.js';
+import { parseColor } from './colorSource.js';
+import {
+  Blend,
+  Hct,
+  MaterialDynamicColors,
+  SchemeCmf,
+  SchemeContent,
+  SchemeExpressive,
+  SchemeFidelity,
+  SchemeFruitSalad,
+  SchemeMonochrome,
+  SchemeNeutral,
+  SchemeRainbow,
+  SchemeTonalSpot,
+  SchemeVibrant,
+  blueFromArgb,
+  greenFromArgb,
+  redFromArgb,
+} from './mcu/index.js';
+import type { DynamicScheme } from './mcu/index.js';
 import type { JQ } from '@mdui/jq/shared/core.js';
 
-type TheTheme = Exclude<Theme, 'auto'>;
+const variants = {
+  'tonal-spot': SchemeTonalSpot,
+  expressive: SchemeExpressive,
+  vibrant: SchemeVibrant,
+  neutral: SchemeNeutral,
+  monochrome: SchemeMonochrome,
+  fidelity: SchemeFidelity,
+  content: SchemeContent,
+  rainbow: SchemeRainbow,
+  'fruit-salad': SchemeFruitSalad,
+  cmf: SchemeCmf,
+};
 
 export interface CustomColor {
-  /**
-   * 自定义颜色名
-   */
   name: string;
-
-  /**
-   * 自定义十六进制颜色值，如 `#f82506`
-   */
   value: string;
+  /** 是否与种子色协调色相，默认为 true */
+  blend?: boolean;
 }
 
-const themeArr: TheTheme[] = ['light', 'dark'];
+export interface ColorSchemeOptions {
+  target?: string | HTMLElement | JQ<HTMLElement>;
+  customColors?: CustomColor[];
+  variant?: keyof typeof variants;
+  specVersion?: DynamicScheme['specVersion'];
+  platform?: DynamicScheme['platform'];
+  contrastLevel?: number;
+  secondaryColor?: string;
+}
+
+// allColors 不含 surfaceVariant、阴影、遮罩、表面着色和色板关键色。
+const colors = new MaterialDynamicColors();
+const roles = [
+  ...colors.allColors,
+  colors.surfaceVariant(),
+  colors.shadow(),
+  colors.scrim(),
+  colors.surfaceTint(),
+  colors.primaryPaletteKeyColor(),
+  colors.secondaryPaletteKeyColor(),
+  colors.tertiaryPaletteKeyColor(),
+  colors.neutralPaletteKeyColor(),
+  colors.neutralVariantPaletteKeyColor(),
+  colors.errorPaletteKeyColor(),
+];
+
 const prefix = 'mdui-custom-color-scheme-'; // 类名前缀
 let themeIndex = 0;
 
@@ -63,6 +102,8 @@ export const remove = (
     className.startsWith(prefix),
   );
 
+  if (!classNames.length) return;
+
   // 移除 CSS class
   $target.removeClass(classNames.join(' '));
 
@@ -72,129 +113,131 @@ export const remove = (
   );
 
   // 移除对应的 <style> 元素
-  $(unusedClassNames.map((i) => `#${i}`).join(',')).remove();
+  for (const id of unusedClassNames) {
+    getDocument().getElementById(id)?.remove();
+  }
 };
 
-/**
- * 设置配色方案
- * 在 head 中插入一个 <style id="mdui-custom-color-scheme-${source}"> 元素，
- * 并在 target 元素上添加 class="mdui-custom-color-scheme-${source}"
- *
- * 自定义颜色的 css 变量
- * --mdui-color-red
- * --mdui-color-on-red
- * --mdui-color-red-container
- * --mdui-color-on-red-container
- *
- * @param source
- * @param options
- */
+/** 由 MCU 决定每个方案和平台实际支持的规范版本。 */
 export const setFromSource = (
   source: number,
-  options?: {
-    target?: string | HTMLElement | JQ<HTMLElement>;
-    customColors?: CustomColor[];
-  },
+  {
+    target,
+    customColors = [],
+    variant = 'tonal-spot',
+    platform = 'phone',
+    specVersion = '2026',
+    contrastLevel = 0,
+    secondaryColor,
+  }: ColorSchemeOptions = {},
 ): void => {
+  if (!Object.prototype.hasOwnProperty.call(variants, variant)) {
+    throw new RangeError('Unknown color scheme variant');
+  }
+  if (
+    !['2021', '2025', '2026'].includes(specVersion) ||
+    !['phone', 'watch'].includes(platform)
+  ) {
+    throw new RangeError('Unknown color spec version or platform');
+  }
+  if (!Number.isFinite(contrastLevel) || Math.abs(contrastLevel) > 1) {
+    throw new RangeError('contrastLevel must be between -1 and 1');
+  }
+  const seeds = [Hct.fromInt(source)];
+  if (secondaryColor !== undefined) {
+    if (variant !== 'cmf' && !(variant === 'content' && platform === 'watch')) {
+      throw new RangeError('secondaryColor requires cmf or watch content');
+    }
+    seeds.push(Hct.fromInt(parseColor(secondaryColor)));
+  }
+
+  const custom = customColors.map(({ name, value, blend = true }) => {
+    const key = toKebabCase(name);
+    if (!/^[\p{L}\p{N}_-]+$/u.test(key)) {
+      throw new TypeError('Invalid custom color name');
+    }
+    const argb = parseColor(value);
+    return {
+      key,
+      seed: Hct.fromInt(blend ? Blend.harmonize(argb, source) : argb),
+    };
+  });
+  const Scheme = variants[variant];
+  const generate = (dark: boolean) => {
+    const scheme = new Scheme(
+      seeds,
+      dark,
+      contrastLevel,
+      specVersion,
+      platform,
+    );
+    const tokens = new Map<string, number>();
+    for (const role of roles) {
+      tokens.set(role.name.replace(/_/g, '-'), scheme.getArgb(role));
+    }
+    tokens.set('surface-tint-color', scheme.surfaceTint);
+    for (const { key, seed } of custom) {
+      const group = new Scheme(
+        seed,
+        dark,
+        contrastLevel,
+        specVersion,
+        platform,
+      );
+      tokens.set(key, group.primary);
+      tokens.set(`on-${key}`, group.onPrimary);
+      tokens.set(`${key}-container`, group.primaryContainer);
+      tokens.set(`on-${key}-container`, group.onPrimaryContainer);
+    }
+    return tokens;
+  };
+
   const document = getDocument();
-  const $target = $(options?.target || document.documentElement);
+  const $target = $(target ?? document.documentElement);
+  if (!$target.length) return;
 
-  // 生成配色方案
-  const schemes: Record<TheTheme, Record<string, number>> = {
-    light: Scheme.light(source).toJSON(),
-    dark: Scheme.dark(source).toJSON(),
-  };
-
-  // todo 目前 @material/material-color-utilities 库缺失了 8 种颜色，等官方库加上后，可以删除这段代码
-  // https://github.com/material-foundation/material-color-utilities/issues/98
-  const palette = CorePalette.of(source);
-  Object.assign(schemes.light, {
-    'surface-dim': palette.n1.tone(87),
-    'surface-bright': palette.n1.tone(98),
-    'surface-container-lowest': palette.n1.tone(100),
-    'surface-container-low': palette.n1.tone(96),
-    'surface-container': palette.n1.tone(94),
-    'surface-container-high': palette.n1.tone(92),
-    'surface-container-highest': palette.n1.tone(90),
-    'surface-tint-color': schemes.light.primary,
-  });
-  Object.assign(schemes.dark, {
-    'surface-dim': palette.n1.tone(6),
-    'surface-bright': palette.n1.tone(24),
-    'surface-container-lowest': palette.n1.tone(4),
-    'surface-container-low': palette.n1.tone(10),
-    'surface-container': palette.n1.tone(12),
-    'surface-container-high': palette.n1.tone(17),
-    'surface-container-highest': palette.n1.tone(22),
-    'surface-tint-color': schemes.dark.primary,
-  });
-
-  // 扩充自定义颜色
-  (options?.customColors || []).map((color) => {
-    const name = toKebabCase(color.name);
-    const custom = customColor(source, {
-      name,
-      value: argbFromHex(color.value),
-      blend: true,
-    });
-
-    themeArr.forEach((theme) => {
-      schemes[theme][name] = custom[theme].color;
-      schemes[theme][`on-${name}`] = custom[theme].onColor;
-      schemes[theme][`${name}-container`] = custom[theme].colorContainer;
-      schemes[theme][`on-${name}-container`] = custom[theme].onColorContainer;
-    });
-  });
-
-  // 根据配色方案生成 css 变量
-  const colorVar = (
-    theme: TheTheme,
-    callback: (token: string, rgb: string) => string,
-  ) => {
-    return Object.entries(schemes[theme])
-      .map(([key, value]) => callback(toKebabCase(key), rgbFromArgb(value)))
-      .join('');
-  };
-
+  const light = generate(false);
+  const dark = generate(true);
   const className = prefix + `${source}-${themeIndex++}`;
-
-  // CSS 文本
-  const cssText = `.${className} {
-  ${colorVar('light', (token, rgb) => `--mdui-color-${token}-light: ${rgb};`)}
-  ${colorVar('dark', (token, rgb) => `--mdui-color-${token}-dark: ${rgb};`)}
-  ${colorVar(
-    'light',
-    (token) => `--mdui-color-${token}: var(--mdui-color-${token}-light);`,
-  )}
-
+  const declarations: string[] = [];
+  const aliases: string[] = [];
+  light.forEach((value, key) => {
+    const name = `--mdui-color-${key}`;
+    declarations.push(
+      `${name}-light:${rgbFromArgb(value)};`,
+      `${name}-dark:${rgbFromArgb(dark.get(key)!)};`,
+    );
+    // initial 触发 var() 的回退值，空值隐藏另一组颜色。嵌套主题取最近的模式。
+    aliases.push(
+      `${name}:var(--mdui-use-light,var(${name}-light)) var(--mdui-use-dark,var(${name}-dark));`,
+    );
+  });
+  const style = document.createElement('style');
+  style.id = className;
+  style.textContent = `
+:root, .mdui-theme-light, .mdui-theme-auto {
+  --mdui-use-light: initial;
+  --mdui-use-dark: ;
+}
+.mdui-theme-dark {
+  --mdui-use-light: ;
+  --mdui-use-dark: initial;
+}
+@media (prefers-color-scheme: dark) {
+  .mdui-theme-auto {
+    --mdui-use-light: ;
+    --mdui-use-dark: initial;
+  }
+}
+.${className} {
+  ${declarations.join('')}
   color: rgb(var(--mdui-color-on-background));
   background-color: rgb(var(--mdui-color-background));
 }
-
-.mdui-theme-dark .${className},
-.mdui-theme-dark.${className} {
-  ${colorVar(
-    'dark',
-    (token) => `--mdui-color-${token}: var(--mdui-color-${token}-dark);`,
-  )}
-}
-
-@media (prefers-color-scheme: dark) {
-  .mdui-theme-auto .${className},
-  .mdui-theme-auto.${className} {
-    ${colorVar(
-      'dark',
-      (token) => `--mdui-color-${token}: var(--mdui-color-${token}-dark);`,
-    )}
-  }
+.${className}, .${className} :is(.mdui-theme-light, .mdui-theme-dark, .mdui-theme-auto) {
+  ${aliases.join('')}
 }`;
-
-  // 移除旧的配色方案
   remove($target);
-
-  // 创建 <style> 元素，添加到 head 中
-  $(document.head).append(`<style id="${className}">${cssText}</style>`);
-
-  // 添加新配色方案
+  document.head.appendChild(style);
   $target.addClass(className);
 };

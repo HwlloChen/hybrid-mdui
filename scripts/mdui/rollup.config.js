@@ -9,6 +9,7 @@ const banner = `
  * ${pkg.name} ${pkg.version} (${pkg.homepage})
  * Copyright 2016-${new Date().getFullYear()} ${pkg.author}
  * Licensed under ${pkg.license}
+ * Includes Google Material Color Utilities (Apache-2.0, see internal/mcu/LICENSE)
  */
 `.trim();
 

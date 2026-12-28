@@ -36,6 +36,16 @@ The `variant` attribute modifies the shape of the text field.
 <mdui-text-field variant="outlined" label="Text Field"></mdui-text-field>
 ```
 
+When an `outlined` field has focus or a value, the label floats into a gap in the top border. The label stays transparent so solid colors and gradients show through. Try focusing the field or clearing its value.
+
+```html,example
+<mdui-card variant="filled" style="display: block; padding: 24px; background: linear-gradient(110deg, rgb(var(--mdui-color-primary-container)), rgb(var(--mdui-color-surface-container)))">
+  <mdui-text-field variant="outlined" label="Theme color" value="#6750a4" clearable></mdui-text-field>
+</mdui-card>
+```
+
+hybrid-mdui keeps the floating label and state colors from [MDUI 2 Text Field](https://github.com/zdhxiong/mdui/tree/v2/packages/mdui/src/components/text-field). Its outline uses the native layout of [HTML fieldset and legend](https://html.spec.whatwg.org/multipage/rendering.html#the-fieldset-and-legend-elements) to make the gap.
+
 ### Helper Text {#example-helper-text}
 
 Use the `label` attribute to display a label above the text field.

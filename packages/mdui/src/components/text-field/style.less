@@ -11,6 +11,31 @@
   display: none;
 }
 
+// 利用 legend 的原生缺口给浮动标签留白，无需测量文字或覆盖底色。
+.outline {
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0 calc(0.5rem - var(--outline-width));
+  border: var(--outline-width) solid var(--outline-color);
+  border-radius: inherit;
+  pointer-events: none;
+  text-align: left;
+  .transition(border-color, short4, standard);
+
+  legend {
+    display: none;
+    visibility: hidden;
+    height: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    .padding(0, 4);
+    .typescale(body-small);
+  }
+}
+
 .container {
   position: relative;
   display: flex;
@@ -36,7 +61,8 @@
   }
 
   :host([variant="outlined"]) & {
-    box-shadow: inset 0 0 0 unit((1 / @mdui-root-font-size), rem) rgb(var(--mdui-color-outline));
+    --outline-width: 0.0625rem;
+    --outline-color: rgb(var(--mdui-color-outline));
     .shape-corner(extra-small);
   }
 
@@ -47,7 +73,7 @@
 
   :host([variant="outlined"]) &.invalid,
   :host([variant="outlined"]) &.invalid-style {
-    box-shadow: inset 0 0 0 unit((1 / @mdui-root-font-size), rem) rgb(var(--mdui-color-error));
+    --outline-color: rgb(var(--mdui-color-error));
   }
 
   :host([variant="filled"]:hover) & {
@@ -55,7 +81,7 @@
   }
 
   :host([variant="outlined"]:hover) & {
-    box-shadow: inset 0 0 0 unit((1 / @mdui-root-font-size), rem) rgb(var(--mdui-color-on-surface));
+    --outline-color: rgb(var(--mdui-color-on-surface));
   }
 
   :host([variant="filled"]:hover) &.invalid,
@@ -65,7 +91,7 @@
 
   :host([variant="outlined"]:hover) &.invalid,
   :host([variant="outlined"]:hover) &.invalid-style {
-    box-shadow: inset 0 0 0 unit((1 / @mdui-root-font-size), rem) rgb(var(--mdui-color-on-error-container));
+    --outline-color: rgb(var(--mdui-color-on-error-container));
   }
 
   :host([variant="filled"][focused]) &,
@@ -75,7 +101,8 @@
 
   :host([variant="outlined"][focused]) &,
   :host([variant="outlined"][focused-style]) & {
-    box-shadow: inset 0 0 0 unit((2 / @mdui-root-font-size), rem) rgb(var(--mdui-color-primary));
+    --outline-width: 0.125rem;
+    --outline-color: rgb(var(--mdui-color-primary));
   }
 
   :host([variant="filled"][focused]) &.invalid,
@@ -89,7 +116,7 @@
   :host([variant="outlined"][focused-style]) &.invalid,
   :host([variant="outlined"][focused]) &.invalid-style,
   :host([variant="outlined"][focused-style]) &.invalid-style {
-    box-shadow: inset 0 0 0 unit((2 / @mdui-root-font-size), rem) rgb(var(--mdui-color-error));
+    --outline-color: rgb(var(--mdui-color-error));
   }
 
   :host([variant="filled"][disabled]:not([disabled="false" i])) & {
@@ -98,7 +125,27 @@
   }
 
   :host([variant="outlined"][disabled]:not([disabled="false" i])) & {
-    box-shadow: inset 0 0 0 unit((2 / @mdui-root-font-size), rem) rgba(var(--mdui-color-on-surface), 12%);
+    --outline-width: 0.125rem;
+    --outline-color: rgba(var(--mdui-color-on-surface), 12%);
+  }
+
+  :host([variant="outlined"][focused]) &,
+  :host([variant="outlined"][focused-style]) &,
+  :host([variant="outlined"]) &.has-value,
+  :host([variant="outlined"][type="date"]) &,
+  :host([variant="outlined"][type="datetime-local"]) &,
+  :host([variant="outlined"][type="month"]) &,
+  :host([variant="outlined"][type="time"]) &,
+  :host([variant="outlined"][type="week"]) & {
+    .label {
+      .typescale(body-small);
+      .top(-8);
+      .left(12);
+    }
+
+    legend {
+      display: block;
+    }
   }
 }
 
@@ -250,20 +297,6 @@
   :host([variant="filled"][type="week"]) & {
     .typescale(body-small);
     .top(4);
-  }
-
-  :host([variant="outlined"][focused]) &,
-  :host([variant="outlined"][focused-style]) &,
-  :host([variant="outlined"]) .has-value &,
-  :host([variant="outlined"][type="date"]) &,
-  :host([variant="outlined"][type="datetime-local"]) &,
-  :host([variant="outlined"][type="month"]) &,
-  :host([variant="outlined"][type="time"]) &,
-  :host([variant="outlined"][type="week"]) & {
-    .typescale(body-small);
-    .top(-8);
-    .left(12);
-    .background-color(background);
   }
 
   :host([variant="filled"][focused]) .invalid &,

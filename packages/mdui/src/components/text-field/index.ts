@@ -782,6 +782,13 @@ export class TextField
     });
 
     return html`<div part="container" class=${className}>
+        ${when(
+          this.variant === 'outlined',
+          () =>
+            html`<fieldset class="outline" aria-hidden="true">
+              ${when(this.label, () => html`<legend>${this.label}</legend>`)}
+            </fieldset>`,
+        )}
         ${this.renderPrefix()}
         <div class="input-container">
           ${this.renderLabel()}

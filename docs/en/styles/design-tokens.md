@@ -780,6 +780,18 @@ To generate a new color scheme, use the [`setColorScheme`](/en/docs/2/functions/
   </tbody>
 </table>
 
+### Additional dynamic color roles {#dynamic-roles}
+
+After [setColorScheme](/en/docs/2/functions/setColorScheme), the following roles are also available in the target scope. Each has a current value and explicit `-light` and `-dark` RGB values.
+
+- `--mdui-color-{primary|secondary|tertiary}-fixed`, `--mdui-color-{primary|secondary|tertiary}-fixed-dim`
+- `--mdui-color-on-{primary|secondary|tertiary}-fixed`, `--mdui-color-on-{primary|secondary|tertiary}-fixed-variant`
+- `--mdui-color-{primary|secondary|tertiary|error}-dim`
+- `--mdui-color-{primary|secondary|tertiary|error|neutral|neutral-variant}-palette-key-color`
+- `--mdui-color-surface-tint` = `--mdui-color-surface-tint-color`
+
+[Color role sources and AndroidX references](/en/docs/2/styles/dynamic-color#sources)
+
 ## Corner Radius {#shape-corner}
 
 mdui provides 7 corner radius sizes. These CSS custom properties allow you to adjust the corner radius:
