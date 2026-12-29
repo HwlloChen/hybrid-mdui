@@ -1,9 +1,10 @@
+import { initAppearance } from './appearance.js';
 import 'material-icons/iconfont/material-icons.css';
 import '../../packages/mdui/mdui.css';
 import * as mdui from '../../packages/mdui/mdui.js';
 
 mdui.loadLocale(() => import('../../packages/mdui/locales/zh-cn.js'));
-mdui.setTheme(localStorage.getItem('docs-theme') || 'light');
+const applyAppearance = initAppearance();
 
 if (window.frameElement?.hasAttribute('data-example')) {
   // Each trusted repository example gets its own document and script scope.
@@ -28,5 +29,5 @@ if (window.frameElement?.hasAttribute('data-example')) {
       Math.max(Number(frame.dataset.min), document.body.offsetHeight) + 'px';
   }).observe(document.body);
 } else {
-  import('./site.js');
+  import('./site.js').then(({ start }) => start(applyAppearance));
 }

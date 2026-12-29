@@ -1,3 +1,4 @@
+export const loadApi = () => import('virtual:mdui-api/zh-cn');
 const files = import.meta.glob('../zh-cn/**/*.md', {
   eager: true,
   query: '?raw',

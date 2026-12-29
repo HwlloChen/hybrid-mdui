@@ -53,6 +53,8 @@ import type { LinearProgress } from 'mdui/components/linear-progress.js';
 
 ### 试用进度条 {#preview}
 
+进度条始终占满容器宽度。切换到不确定状态时，百分比隐藏，轨道填满原先显示百分比的空间。
+
 拖动滑块调整进度。移除 `value` 或将 JavaScript 属性设为 `undefined` 后，进度条切换为不确定状态。`show-percentage`（JavaScript 属性 `showPercentage`）只在进度确定时显示百分比。
 
 ```html,example
@@ -98,3 +100,5 @@ import type { LinearProgress } from 'mdui/components/linear-progress.js';
 ## 功能来源 {#sources}
 
 沿用 [MDUI 2](https://github.com/zdhxiong/mdui/tree/v2/packages/mdui/src/components/linear-progress) 的组件名称和进度属性。设计参考 [Material 3 Expressive](https://m3.material.io/components/progress-indicators/guidelines) 和 [md3.io](https://md3.io/components/progress/)。尺寸和动画时序参考 AndroidX Compose Material 3 的 [ProgressIndicator.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ProgressIndicator.kt) 和 [WavyProgressIndicator.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/WavyProgressIndicator.kt)。hybrid-mdui 自行实现 SVG 曲线、双段轨道间隙和终点标记。
+
+hybrid-mdui 的自适应宽度修复将 SVG 的绘制尺寸与外层布局分开，参考 [MDN 的 Flex 项目尺寸说明](https://developer.mozilla.org/zh-CN/docs/Web/CSS/flex-basis)。

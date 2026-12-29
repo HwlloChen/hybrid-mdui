@@ -7,6 +7,7 @@
   display: inline-flex;
   align-items: center;
   width: 100%;
+  min-width: 0;
   vertical-align: middle;
   .px(--height, 4);
 
@@ -30,7 +31,9 @@
 }
 
 svg {
-  flex: 1;
+  // viewBox 随可用宽度更新，不能再用其固有宽高比撑大外部网格。
+  flex: 1 1 0;
+  width: 0;
   min-width: 0;
   height: 100%;
   fill: none;

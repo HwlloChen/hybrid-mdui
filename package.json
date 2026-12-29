@@ -17,7 +17,7 @@
     "build:shared": "tsx scripts/shared/build-less.ts && tsx scripts/shared/build-lit-style.ts && tsc -p packages/shared/tsconfig.json && tsx scripts/shared/build-js.ts",
     "compile:colors": "tsc -p scripts/mdui/tsconfig.colors.json && node -e \"require('node:fs').copyFileSync('node_modules/material-color-source/LICENSE', 'packages/mdui/internal/mcu/LICENSE')\"",
     "build:mdui": "npm run compile:colors && tsx scripts/mdui/build-less.ts && tsx scripts/mdui/build-lit-style.ts && tsc -p packages/mdui/tsconfig.json && tsx scripts/mdui/build-lit-js.ts && npm-run-all -s localize-build customElements:mdui i18n -p vscode:mdui webtypes:mdui jsxtypes:mdui",
-    "build:mdui-dev": "npm run compile:colors && tsx scripts/mdui/build-less.ts --dev && tsx scripts/mdui/build-lit-style.ts --dev && tsc -p packages/mdui/tsconfig.json && tsx scripts/mdui/build-lit-js.ts --dev && npm run localize-build",
+    "build:mdui-dev": "npm run compile:colors && tsx scripts/mdui/build-less.ts --dev && tsx scripts/mdui/build-lit-style.ts --dev && tsc -p packages/mdui/tsconfig.json && tsx scripts/mdui/build-lit-js.ts --dev && npm run localize-build && npm run customElements:mdui",
     "build:icons-shared": "tsx scripts/icons-shared/make-icons.ts && tsx scripts/icons-shared/build-lit-style.ts && tsc -p packages/icons-shared/tsconfig.json && tsx scripts/icons-shared/build-lit-js.ts",
     "build:icons": "tsc -p packages/icons/tsconfig.json && tsx scripts/icons/build-lit-js.ts",
     "build": "npm-run-all -s clean lint build:jq build:shared build:icons-shared -p build:mdui build:icons -s build:mcp",

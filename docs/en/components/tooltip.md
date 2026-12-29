@@ -174,6 +174,8 @@ When the trigger method is `hover`, the `open-delay` and `close-delay` attribute
 </mdui-tooltip>
 ```
 
+You can remove a tooltip on navigation without waiting for its closing animation. hybrid-mdui adds checks during transitions to [MDUI 2 Tooltip](https://github.com/zdhxiong/mdui/blob/v2/packages/mdui/src/components/tooltip/index.ts), following the [MDUI Dropdown close handler](https://github.com/zdhxiong/mdui/blob/v2/packages/mdui/src/components/dropdown/index.ts).
+
 ### Disabled State {#example-disabled}
 
 The `disabled` attribute disables the tooltip.

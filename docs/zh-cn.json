@@ -353,7 +353,7 @@
     "summary": "按钮组件\n\n```html\n<mdui-button>Button</mdui-button>\n```",
     "properties": {
       "variant": {
-        "description": "按钮的形状。可选值包括：\n\n* `elevated`：带阴影的按钮，适用于需要将按钮与背景视觉分离的场景\n* `filled`：视觉效果强烈，适用于重要流程的最终操作，如“保存”、“确认”等\n* `tonal`：视觉效果介于 `filled` 和 `outlined` 之间，适用于中高优先级的操作，如流程中的“下一步”\n* `outlined`：带边框的按钮，适用于中等优先级，且次要的操作，如“返回”\n* `text`：文本按钮，适用于最低优先级的操作",
+        "description": "按钮的样式。可选值包括：\n\n* `elevated`：带阴影的按钮，适用于需要将按钮与背景视觉分离的场景\n* `filled`：视觉效果强烈，适用于重要流程的最终操作，如“保存”、“确认”等\n* `tonal`：视觉效果介于 `filled` 和 `outlined` 之间，适用于中高优先级的操作，如流程中的“下一步”\n* `outlined`：带边框的按钮，适用于中等优先级，且次要的操作，如“返回”\n* `text`：文本按钮，适用于最低优先级的操作",
         "enum": {
           "elevated": "带阴影的按钮，适用于需要将按钮与背景视觉分离的场景",
           "filled": "视觉效果强烈，适用于重要流程的最终操作，如“保存”、“确认”等",
@@ -370,17 +370,34 @@
       },
       "endIcon": {
         "description": "右侧的 Material Icons 图标名。也可以通过 `slot=\"end-icon\"` 设置"
+      },
+      "size": {
+        "description": "按钮大小。"
+      },
+      "shape": {
+        "description": "默认形状，选中后切换到另一种形状。"
+      },
+      "selected": {
+        "description": "是否已被选中"
+      },
+      "selectable": {
+        "description": "是否可选中"
+      },
+      "selectedIcon": {
+        "description": "选中状态的 Material Icons 图标名。也可以通过 `slot=\"selected-icon\"` 设置"
       }
     },
     "events": {
       "focus": "获得焦点时触发",
       "blur": "失去焦点时触发",
-      "invalid": "表单字段验证未通过时触发"
+      "invalid": "表单字段验证未通过时触发",
+      "change": "选中状态变更时触发"
     },
     "slots": {
       "": "按钮的文本",
       "icon": "按钮左侧的元素",
-      "end-icon": "按钮右侧的元素"
+      "end-icon": "按钮右侧的元素",
+      "selected-icon": "选中状态显示的图标元素"
     },
     "cssParts": {
       "button": "内部的 `<button>` 或 `<a>` 元素",
@@ -390,14 +407,16 @@
       "loading": "加载中状态的 `<mdui-circular-progress>` 元素"
     },
     "cssProperties": {
-      "--shape-corner": "组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)"
+      "--shape-corner": "组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)",
+      "--button-height": "按钮高度",
+      "--icon-size": "图标大小"
     }
   },
   "mdui-button-icon": {
     "summary": "图标按钮组件\n\n```html\n<mdui-button-icon icon=\"search\"></mdui-button-icon>\n```",
     "properties": {
       "variant": {
-        "description": "图标按钮的形状。可选值包括：\n\n* `standard`：适用于最低优先级的操作\n* `filled`：视觉效果强烈，适用于高优先级的操作\n* `tonal`：视觉效果介于 `filled` 和 `outlined` 之间，适用于中高优先级的操作\n* `outlined`：适用于中等优先级的操作",
+        "description": "图标按钮的样式。可选值包括：\n\n* `standard`：适用于最低优先级的操作\n* `filled`：视觉效果强烈，适用于高优先级的操作\n* `tonal`：视觉效果介于 `filled` 和 `outlined` 之间，适用于中高优先级的操作\n* `outlined`：适用于中等优先级的操作",
         "enum": {
           "standard": "适用于最低优先级的操作",
           "filled": "视觉效果强烈，适用于高优先级的操作",
@@ -416,6 +435,15 @@
       },
       "selected": {
         "description": "是否已被选中"
+      },
+      "size": {
+        "description": "按钮大小。"
+      },
+      "shape": {
+        "description": "默认形状，选中后切换到另一种形状。"
+      },
+      "width": {
+        "description": "同一高度下的图标按钮宽度。"
       }
     },
     "events": {
@@ -435,7 +463,9 @@
       "loading": "加载中状态的 `<mdui-circular-progress>` 元素"
     },
     "cssProperties": {
-      "--shape-corner": "组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)"
+      "--shape-corner": "组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)",
+      "--button-height": "按钮高度",
+      "--icon-size": "图标大小"
     }
   },
   "mdui-card": {
@@ -608,7 +638,26 @@
       },
       "value": {
         "description": "进度条的当前值。如果未指定该值，则显示为不确定状态"
+      },
+      "wavy": {
+        "description": "使用波浪形指示器。"
+      },
+      "thick": {
+        "description": "加粗指示器和轨道。"
+      },
+      "showPercentage": {
+        "description": "在确定进度时显示百分比。"
       }
+    },
+    "cssParts": {
+      "indicator": "指示器",
+      "track": "轨道",
+      "percentage": "百分比"
+    },
+    "cssProperties": {
+      "--indicator-color": "指示器颜色",
+      "--track-color": "轨道颜色",
+      "--size": "圆环直径"
     }
   },
   "mdui-collapse": {
@@ -806,7 +855,7 @@
     "summary": "浮动操作按钮组件\n\n```html\n<mdui-fab icon=\"edit\"></mdui-fab>\n```",
     "properties": {
       "variant": {
-        "description": "FAB 的形状，此组件的不同形状之间只有颜色不一样。可选值包括：\n\n* `primary`：使用 Primary container 背景色\n* `surface`：使用 Surface container high 背景色\n* `secondary`：使用 Secondary container 背景色\n* `tertiary`：使用 Tertiary container 背景色",
+        "description": "FAB 的配色。可选值包括：\n\n* `primary`：使用 Primary container 背景色\n* `surface`：使用 Surface container high 背景色\n* `secondary`：使用 Secondary container 背景色\n* `tertiary`：使用 Tertiary container 背景色",
         "enum": {
           "primary": "使用 Primary container 背景色",
           "surface": "使用 Surface container high 背景色",
@@ -815,11 +864,12 @@
         }
       },
       "size": {
-        "description": "FAB 的大小。可选值包括：\n* `normal`：普通大小 FAB\n* `small`：小型 FAB\n* `large`：大型 FAB",
+        "description": "FAB 的大小。可选值包括：\n* `normal`：普通大小 FAB\n* `small`：小型 FAB\n* `medium`：中型 FAB\n* `large`：大型 FAB",
         "enum": {
           "normal": "普通大小 FAB",
           "small": "小型 FAB",
-          "large": "大型 FAB"
+          "large": "大型 FAB",
+          "medium": "中型 FAB"
         }
       },
       "icon": {
@@ -827,6 +877,15 @@
       },
       "extended": {
         "description": "是否为展开状态"
+      },
+      "prominent": {
+        "description": "使用实色背景，surface 除外。"
+      },
+      "lowered": {
+        "description": "降低阴影高度。"
+      },
+      "iconPosition": {
+        "description": "展开时的图标位置。"
       }
     },
     "events": {
@@ -847,7 +906,9 @@
     "cssProperties": {
       "--shape-corner-small": "`size=\"small\"` 时，组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)",
       "--shape-corner-normal": "`size=\"normal\"` 时，组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)",
-      "--shape-corner-large": "`size=\"large\"` 时，组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)"
+      "--shape-corner-large": "`size=\"large\"` 时，组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)",
+      "--icon-size": "图标大小",
+      "--shape-corner-medium": "中型 FAB 的圆角大小。"
     }
   },
   "mdui-icon": {
@@ -906,13 +967,28 @@
       },
       "value": {
         "description": "进度条的当前值。如果未指定该值，则处于不确定状态"
+      },
+      "wavy": {
+        "description": "使用波浪形指示器。"
+      },
+      "thick": {
+        "description": "加粗指示器和轨道。"
+      },
+      "showPercentage": {
+        "description": "在确定进度时显示百分比。"
       }
     },
     "cssParts": {
-      "indicator": "指示器部分"
+      "indicator": "指示器",
+      "track": "轨道",
+      "percentage": "百分比",
+      "stop": "终点标记"
     },
     "cssProperties": {
-      "--shape-corner": "组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)"
+      "--shape-corner": "组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)",
+      "--indicator-color": "指示器颜色",
+      "--track-color": "轨道颜色",
+      "--height": "进度条高度"
     }
   },
   "mdui-list": {
@@ -2287,6 +2363,27 @@
     "mdui-table": {
       "description": "在 `<table>` 元素上添加此 class，将优化表格的显示样式。\n\n也可以添加在 `<table>` 的父元素上，除了优化表格显示样式外，还支持表格横向滚动",
       "example": "```html\n<table class=\"mdui-table\"></table>\n\n<div class=\"mdui-table\">\n  <table></table>\n</div>\n```"
+    }
+  },
+  "mdui-loading-indicator": {
+    "properties": {
+      "max": {
+        "description": "进度条的最大值。默认为 `1`"
+      },
+      "value": {
+        "description": "进度条的当前值。如果未指定该值，则处于不确定状态"
+      },
+      "contained": {
+        "description": "显示圆形容器。"
+      }
+    },
+    "cssParts": {
+      "indicator": "变形的指示器"
+    },
+    "cssProperties": {
+      "--size": "组件尺寸",
+      "--indicator-color": "指示器颜色",
+      "--container-color": "容器颜色"
     }
   }
 }

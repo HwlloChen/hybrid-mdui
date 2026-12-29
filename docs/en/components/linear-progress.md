@@ -53,6 +53,8 @@ Add `wavy` for a moving wave and `thick` to increase the stroke from 4px to 8px.
 
 ### Try the indicator {#preview}
 
+The bar fills its container. When progress becomes indeterminate, the track takes over the space previously used by the percentage.
+
 Drag the slider to change progress. Remove `value` or set its JavaScript property to `undefined` to show unknown progress. The `show-percentage` attribute (JavaScript property `showPercentage`) only displays a percentage for known progress.
 
 ```html,example
@@ -98,3 +100,5 @@ For short waits, consider [Loading Indicator](/en/docs/2/components/loading-indi
 ## Implementation sources {#sources}
 
 Retains the [MDUI 2](https://github.com/zdhxiong/mdui/tree/v2/packages/mdui/src/components/linear-progress) element name and progress properties. Design references include [Material 3 Expressive](https://m3.material.io/components/progress-indicators/guidelines) and [md3.io](https://md3.io/components/progress/). Dimensions and motion timing reference AndroidX Compose Material 3 [ProgressIndicator.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ProgressIndicator.kt) and [WavyProgressIndicator.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/WavyProgressIndicator.kt). hybrid-mdui implements the SVG curves, track gaps for both segments, and stop marker.
+
+hybrid-mdui separates SVG drawing dimensions from layout sizing. See [MDN on flex item sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-basis).

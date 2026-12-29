@@ -174,6 +174,8 @@ import type { Tooltip } from 'mdui/components/tooltip.js';
 </mdui-tooltip>
 ```
 
+切换页面时可以直接移除工具提示，无需等待关闭动画结束。hybrid-mdui 在 [MDUI 2 Tooltip](https://github.com/zdhxiong/mdui/blob/v2/packages/mdui/src/components/tooltip/index.ts) 上补充了动画期间的节点检查，参考 [MDUI Dropdown 的关闭逻辑](https://github.com/zdhxiong/mdui/blob/v2/packages/mdui/src/components/dropdown/index.ts)。
+
 ### 禁用状态 {#example-disabled}
 
 通过添加 `disabled` 属性，可以禁用 tooltip。

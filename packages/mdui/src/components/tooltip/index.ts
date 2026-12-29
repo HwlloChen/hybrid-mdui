@@ -244,11 +244,18 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
         }
       }
 
-      await stopAnimations(this.popupRef.value!);
-      this.popupRef.value!.hidden = false;
+      const popup = this.popupRef.value;
+      if (!popup) {
+        return;
+      }
+      await stopAnimations(popup);
+      if (this.popupRef.value !== popup || !this.open) {
+        return;
+      }
+      popup.hidden = false;
       this.updatePositioner();
       await animateTo(
-        this.popupRef.value!,
+        popup,
         [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
         {
           duration: hasUpdated ? duration : 0,
@@ -270,13 +277,21 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
         return;
       }
 
-      await stopAnimations(this.popupRef.value!);
+      const popup = this.popupRef.value;
+      if (!popup) {
+        return;
+      }
+      await stopAnimations(popup);
       await animateTo(
-        this.popupRef.value!,
+        popup,
         [{ transform: 'scale(1)' }, { transform: 'scale(0)' }],
         { duration, easing },
       );
-      this.popupRef.value!.hidden = true;
+      // 切换页面时组件可能已被移除，或已在关闭动画期间重新打开。
+      if (this.popupRef.value !== popup || this.open) {
+        return;
+      }
+      popup.hidden = true;
       this.emit('closed');
     }
   }

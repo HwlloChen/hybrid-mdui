@@ -27,6 +27,8 @@ export const docComponents: Record<string, string[]> = {
   'text-field': ['mdui-text-field'],
   'linear-progress': ['mdui-linear-progress'],
   'circular-progress': ['mdui-circular-progress'],
+  'loading-indicator': ['mdui-loading-indicator'],
+  'color-picker': ['mdui-color-picker'],
   dialog: ['mdui-dialog'],
   divider: ['mdui-divider'],
   avatar: ['mdui-avatar'],

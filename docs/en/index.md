@@ -49,6 +49,12 @@ Below is the simplest page template. You can add more components and content to 
 </html>
 ```
 
+## Using this site {#site}
+
+Use the menu to toggle the drawer, press `/` to search, or select **Source** below a demo to expand its code. The theme menu offers light, dark and system modes. The palette lets you select a preset, choose a custom color or extract one from a local image. Settings stay in your browser and apply to live examples.
+
 ## Documentation sources {#sources}
 
-The articles, component examples, logo and typography come from [MDUI 2](https://github.com/zdhxiong/mdui/tree/v2). hybrid-mdui renders Markdown with [markdown-it](https://github.com/markdown-it/markdown-it) and implements the navigation, search and isolated previews. Search uses the [MDUI text field](/en/docs/2/components/text-field). The menu, theme toggle and copy actions use [MDUI icon buttons](/en/docs/2/components/button-icon).
+This site uses [MDUI 2 articles and bilingual API data](https://github.com/zdhxiong/mdui/tree/v2/docs), [component manifest and documentation build helpers](https://github.com/zdhxiong/mdui/tree/v2/scripts/common/build) and the MDUI components built from this repository.
+
+The app bar, drawer, chapter navigation, collapsible examples and API tables were reconstructed from the [stable MDUI 2 site](https://www.mdui.org/en/docs/2/components/linear-progress), its [published script](https://cdn.w3cbus.com/mdui/docs-2/assets/docs-DPuaXQ95.js) and [stylesheet](https://cdn.w3cbus.com/mdui/docs-2/assets/docs-DUP69ylf.css). The theme menu follows the [shared controls](https://cdn.w3cbus.com/mdui/docs-2/assets/shared-9NDmpxvJ.js) and uses [setTheme](/en/docs/2/functions/setTheme) and [setColorScheme](/en/docs/2/functions/setColorScheme). hybrid-mdui renders articles with [markdown-it](https://github.com/markdown-it/markdown-it) and implements static routing, search, isolated previews and theme synchronization. Colors are selected with [ColorPicker](/en/docs/2/components/color-picker).
