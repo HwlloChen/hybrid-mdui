@@ -43,6 +43,10 @@
 
 ## Docs
 
+[hybrid-mdui 中文文档](https://hwllochen.github.io/hybrid-mdui/#/zh-cn/) · [English documentation](https://hwllochen.github.io/hybrid-mdui/#/en/)
+
+GitHub Pages serves the root of the `gh-pages` branch. To publish an update, build the site and publish the contents of `dist/` with a `.nojekyll` file. Preserve the branch’s `CNAME` file if a custom domain is configured.
+
 The hybrid-mdui documentation site uses the local component build and the Markdown files in `docs/zh-cn` and `docs/en`. With Node.js 22+ and pnpm 10+, run the following from a fresh checkout.
 
 ```sh
