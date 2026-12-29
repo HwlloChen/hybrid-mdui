@@ -1,0 +1,1 @@
+const o={"components.colorPicker.copied":"已复制","components.colorPicker.copy":"复制 HEX 颜色值","components.textField.patternError":"请与所请求的格式保持一致。","functions.alert.confirmText":"确定","functions.confirm.cancelText":"取消","functions.confirm.confirmText":"确定","functions.prompt.cancelText":"取消","functions.prompt.confirmText":"确定"};export{o as templates};
