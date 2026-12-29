@@ -1,103 +1,99 @@
 import { html } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
-import { classMap } from 'lit/directives/class-map.js';
-import { isUndefined } from '@mdui/jq/shared/helper.js';
-import { MduiElement } from '@mdui/shared/base/mdui-element.js';
+import { customElement } from 'lit/decorators.js';
 import { componentStyle } from '@mdui/shared/lit-styles/component-style.js';
+import { circularMotion, clamp, progressEasing } from '../progress/motion.js';
+import { TrackProgress } from '../progress/track-progress.js';
 import { style } from './style.js';
 import type { CSSResultGroup, TemplateResult } from 'lit';
+
+const turn = 2 * Math.PI;
+
+// 从正上方顺时针绘制。整圆分成两段，避免 SVG 将重合的起止点解释为空路径。
+function arc(radius: number, start: number, end: number): string {
+  if (end <= start) return '';
+  const point = (t: number) =>
+    `${radius * Math.sin(t * turn)} ${-radius * Math.cos(t * turn)}`;
+  const a = `A${radius} ${radius} 0 0 1 `;
+  return `M${point(start)}${a}${point((start + end) / 2)}${a}${point(end)}`;
+}
 
 /**
  * @summary 环形进度条组件
  *
  * ```html
- * <mdui-circular-progress></mdui-circular-progress>
+ * <mdui-circular-progress wavy></mdui-circular-progress>
  * ```
+ *
+ * @cssprop --indicator-color - 指示器颜色
+ * @cssprop --size - 圆环直径
+ * @csspart indicator - 指示器
+ * @csspart track - 轨道
+ * @csspart percentage - 百分比
+ * @cssprop --track-color - 轨道的描边颜色
  */
 @customElement('mdui-circular-progress')
-export class CircularProgress extends MduiElement<CircularProgressEventMap> {
+export class CircularProgress extends TrackProgress<CircularProgressEventMap> {
   public static override styles: CSSResultGroup = [componentStyle, style];
 
-  /**
-   * 进度条的最大值。默认为 `1`
-   */
-  @property({ type: Number, reflect: true })
-  public max = 1;
+  private linear = clamp;
 
-  /**
-   * 进度条的当前值。如果未指定该值，则显示为不确定状态
-   */
-  @property({ type: Number })
-  public value?: number;
+  public override connectedCallback(): void {
+    super.connectedCallback();
+    this.linear = progressEasing(this, 'linear');
+  }
 
   protected override render(): TemplateResult {
-    const isDeterminate = !isUndefined(this.value);
-
-    return html`<div
-      class="progress ${classMap({
-        determinate: isDeterminate,
-        indeterminate: !isDeterminate,
-      })}"
-    >
-      ${isDeterminate ? this.renderDeterminate() : this.renderInDeterminate()}
-    </div>`;
+    const size = this.thick ? 52 : this.wavy ? 48 : 40;
+    const outer = (size - this.thickness) / 2;
+    const radius = outer - (this.wavy ? 1.6 : 0);
+    const { rotation, start, end } = this.indeterminate
+      ? circularMotion(this.time, this.standard, this.linear)
+      : { rotation: 0, start: 0, end: this.progress };
+    const sweep = end - start;
+    // 最短弧仅 10°，仍需为两端的圆头留出完整间距。
+    const spacing = (4 + this.thickness) / (radius * turn);
+    const gap = this.indeterminate ? spacing : Math.min(sweep, spacing);
+    // 轨道缩成不足一个圆头时逐渐淡出，避免在最长弧附近闪烁。
+    const trackOpacity = Math.min(
+      1,
+      Math.max(0, ((1 - sweep - 2 * gap) * radius * turn) / this.thickness),
+    );
+    const active =
+      this.amplitude > 0
+        ? this.wave(radius, start, end)
+        : arc(radius, start, end);
+    return html`<svg
+        aria-hidden="true"
+        viewBox="${-size / 2} ${-size / 2} ${size} ${size}"
+        stroke-width=${this.thickness}
+      >
+        <g transform="rotate(${rotation})">
+          <path
+            part="track"
+            opacity=${trackOpacity}
+            d=${arc(radius, end + gap, start + 1 - gap)}
+          ></path>
+          <path part="indicator" d=${active}></path>
+        </g></svg
+      >${this.renderPercentage()}`;
   }
 
-  private renderDeterminate(): TemplateResult {
-    const value = this.value!;
-    const strokeWidth = 4; // 圆环宽度
-    const circleRadius = 18; // 圆环宽度中心点的半径
-    const π = 3.1415926;
-    const center = circleRadius + strokeWidth / 2;
-    const circumference = 2 * π * circleRadius;
-    const determinateStrokeDashOffset =
-      (1 - value / Math.max(this.max ?? value, value)) * circumference;
-
-    return html`<svg viewBox="0 0 ${center * 2} ${center * 2}">
-      <circle
-        class="track"
-        cx="${center}"
-        cy="${center}"
-        r="${circleRadius}"
-        stroke-width="${strokeWidth}"
-      ></circle>
-      <circle
-        class="circle"
-        cx="${center}"
-        cy="${center}"
-        r="${circleRadius}"
-        stroke-dasharray="${2 * π * circleRadius}"
-        stroke-dashoffset="${determinateStrokeDashOffset}"
-        stroke-width="${strokeWidth}"
-      ></circle>
-    </svg>`;
-  }
-
-  private renderInDeterminate(): TemplateResult {
-    const strokeWidth = 4; // 圆环宽度
-    const circleRadius = 18; // 圆环宽度中心点的半径
-    const π = 3.1415926;
-    const center = circleRadius + strokeWidth / 2;
-    const circumference = 2 * π * circleRadius;
-    const halfCircumference = 0.5 * circumference;
-
-    const circle = (thisStrokeWidth: number) =>
-      html`<svg class="circle" viewBox="0 0 ${center * 2} ${center * 2}">
-        <circle
-          cx="${center}"
-          cy="${center}"
-          r="${circleRadius}"
-          stroke-dasharray="${circumference}"
-          stroke-dashoffset="${halfCircumference}"
-          stroke-width="${thisStrokeWidth}"
-        ></circle>
-      </svg>`;
-
-    return html`<div class="layer">
-      <div class="clipper left">${circle(strokeWidth)}</div>
-      <div class="gap-patch">${circle(strokeWidth * 0.8)}</div>
-      <div class="clipper right">${circle(strokeWidth)}</div>
-    </div>`;
+  private wave(radius: number, start: number, end: number): string {
+    // 波峰沿整个圆周均匀分布。相位独立于弧长，穿过 12 点时始终连续。
+    const count = Math.round((turn * (radius + 1.6)) / 15);
+    const phase = (this.time % 1000) / 1000;
+    const amplitude = 1.6 * this.amplitude;
+    const steps = count * 16;
+    let d = '';
+    // 固定采样点相对于外圈的位置，避免弧尾追赶时拖动整段波形。
+    const first = Math.floor(steps * start);
+    const last = Math.ceil(steps * end);
+    for (let i = first; i <= last; i++) {
+      const t = Math.max(start, Math.min(i / steps, end));
+      const r = radius + amplitude * Math.sin(turn * (count * t - phase));
+      d += `${i === first ? 'M' : 'L'}${(r * Math.sin(turn * t)).toFixed(3)} ${(-r * Math.cos(turn * t)).toFixed(3)}`;
+    }
+    return d;
   }
 }
 

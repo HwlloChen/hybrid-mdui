@@ -1,0 +1,36 @@
+:host {
+  --inner-corner: var(--mdui-shape-corner-small);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap);
+  .px(--gap, 12);
+}
+
+:host([variant="connected"]) {
+  .px(--gap, 2);
+}
+
+:host([variant="connected"]) ::slotted(*) {
+  --mdui-comp-button-outer: calc(var(--button-height) / 2);
+
+  border-radius: var(--inner-corner);
+}
+
+:host([variant="connected"]) ::slotted([pressed]) {
+  border-radius: var(--mdui-shape-corner-extra-small);
+}
+
+:host([variant="connected"]) ::slotted(:first-child) {
+  border-start-start-radius: var(--mdui-comp-button-outer);
+  border-end-start-radius: var(--mdui-comp-button-outer);
+}
+
+:host([variant="connected"]) ::slotted(:last-child) {
+  border-start-end-radius: var(--mdui-comp-button-outer);
+  border-end-end-radius: var(--mdui-comp-button-outer);
+}
+
+:host([variant="connected"]) ::slotted([selected]:not([selected="false" i])) {
+  border-radius: var(--mdui-comp-button-outer);
+}

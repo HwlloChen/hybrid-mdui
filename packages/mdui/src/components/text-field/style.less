@@ -17,7 +17,7 @@
   inset: 0;
   min-width: 0;
   margin: 0;
-  padding: 0 calc(0.5rem - var(--outline-width));
+  padding: 0 calc(8rem / @mdui-root-font-size - var(--outline-width));
   border: var(--outline-width) solid var(--outline-color);
   border-radius: inherit;
   pointer-events: none;
@@ -61,7 +61,8 @@
   }
 
   :host([variant="outlined"]) & {
-    --outline-width: 0.0625rem;
+    .px(--outline-width, 1);
+
     --outline-color: rgb(var(--mdui-color-outline));
     .shape-corner(extra-small);
   }
@@ -101,7 +102,8 @@
 
   :host([variant="outlined"][focused]) &,
   :host([variant="outlined"][focused-style]) & {
-    --outline-width: 0.125rem;
+    .px(--outline-width, 2);
+
     --outline-color: rgb(var(--mdui-color-primary));
   }
 
@@ -125,7 +127,8 @@
   }
 
   :host([variant="outlined"][disabled]:not([disabled="false" i])) & {
-    --outline-width: 0.125rem;
+    .px(--outline-width, 2);
+
     --outline-color: rgba(var(--mdui-color-on-surface), 12%);
   }
 

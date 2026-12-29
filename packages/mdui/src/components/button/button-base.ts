@@ -167,6 +167,15 @@ export class ButtonBase<E> extends AnchorMixin(
     | /*在父框架中打开*/ '_parent'
     | /*在整个窗口中打开*/ '_top';
 
+  @property({ attribute: 'aria-label' })
+  protected accessibleLabel?: string;
+
+  @property({ attribute: 'aria-expanded' })
+  protected expandedState?: string;
+
+  @property({ attribute: 'aria-haspopup' })
+  protected popupType?: string;
+
   private readonly formController = new FormController(this);
 
   /**
@@ -185,6 +194,10 @@ export class ButtonBase<E> extends AnchorMixin(
     if (this.isButton()) {
       return (this.focusElement as HTMLButtonElement).validationMessage;
     }
+  }
+
+  protected get pressedState(): string | undefined {
+    return undefined;
   }
 
   protected override get rippleDisabled(): boolean {
@@ -268,6 +281,10 @@ export class ButtonBase<E> extends AnchorMixin(
     super.firstUpdated(_changedProperties);
 
     this.addEventListener('click', () => {
+      if (this.focusDisabled) {
+        return;
+      }
+
       if (this.type === 'submit') {
         this.formController.submit(this);
       }
@@ -280,7 +297,10 @@ export class ButtonBase<E> extends AnchorMixin(
 
   protected renderLoading(): TemplateResult {
     return this.loading
-      ? html`<mdui-circular-progress part="loading"></mdui-circular-progress>`
+      ? html`<mdui-circular-progress
+          part="loading"
+          aria-hidden="true"
+        ></mdui-circular-progress>`
       : nothingTemplate;
   }
 
@@ -294,6 +314,10 @@ export class ButtonBase<E> extends AnchorMixin(
       id=${ifDefined(id)}
       class=${cc(['_button', className])}
       part=${ifDefined(part)}
+      aria-label=${ifDefined(this.accessibleLabel)}
+      aria-pressed=${ifDefined(this.pressedState)}
+      aria-expanded=${ifDefined(this.expandedState)}
+      aria-haspopup=${ifDefined(this.popupType)}
       ?disabled=${this.rippleDisabled || this.focusDisabled}
     >
       ${content}

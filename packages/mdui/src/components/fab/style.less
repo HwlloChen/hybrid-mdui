@@ -1,75 +1,79 @@
-/**
- * mdui-fab 组件。默认为 variant="primary" size="normal"
- */
+.dimensions(@size, @icon, @padding, @gap, @label) {
+  .px(--mdui-comp-button-size, @size);
+  .px(--icon-size, @icon);
+  .px(--mdui-comp-button-padding, @padding);
+  .px(--mdui-comp-button-gap, @gap);
+  .typescale(@label);
+}
+
 :host {
   --shape-corner-small: var(--mdui-shape-corner-small);
   --shape-corner-normal: var(--mdui-shape-corner-large);
   --shape-corner-large: var(--mdui-shape-corner-extra-large);
 
+  .px(--shape-corner-medium, 20);
+  .dimensions(56, 24, 16, 8, label-large);
+
   position: relative;
   display: inline-block;
   flex-shrink: 0;
   overflow: hidden;
+  height: var(--mdui-comp-button-size);
+  min-width: var(--mdui-comp-button-size);
   text-align: center;
   border-radius: var(--shape-corner-normal);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  // 先不启用动画，等首次渲染完后再设置 transitionProperty: width
-  // todo box-shadow 需要使用 short4 linear
-  transition-property: box-shadow;
+  transition-property: box-shadow, bottom, transform, border-radius, min-width, height, background-color;
   .transition-timing-function(emphasized);
-  .transition-duration(medium4);
-  .width(56);
-  .height(56);
-  .elevation(3);
-  .typescale(label-large);
-}
-
-.button {
-  .padding(0, 16);
-
-  :host([size="small"]) & {
-    .padding(0, 8);
-  }
-
-  :host([size="large"]) & {
-    .padding(0, 30);
-  }
-}
-
-:host([lowered]) {
-  .elevation(1);
-}
-
-:host([focus-visible]) {
+  .transition-duration(medium2);
   .elevation(3);
 }
 
-:host([lowered][focus-visible]) {
-  .elevation(1);
+:host([size="small"]) {
+  border-radius: var(--shape-corner-small);
+  .dimensions(40, 24, 8, 4, label-large);
 }
 
-:host([pressed]) {
-  .elevation(3);
+:host([size="medium"]) {
+  border-radius: var(--shape-corner-medium);
+  .dimensions(80, 28, 26, 12, title-large);
 }
 
-:host([lowered][pressed]) {
-  .elevation(1);
+:host([size="large"]) {
+  border-radius: var(--shape-corner-large);
+  .dimensions(96, 36, 28, 16, headline-small);
 }
 
 :host([hover]) {
   .elevation(4);
 }
 
-:host([lowered][hover]) {
+:host([lowered]:not([lowered="false" i])) {
+  .elevation(1);
+}
+
+:host([lowered]:not([lowered="false" i])[hover]) {
   .elevation(2);
 }
 
-:host([variant="primary"]) {
-  .color(on-primary-container);
-  .background-color(primary-container);
-  .state-layer-color(on-primary-container);
+.palette(@tone) {
+  :host([variant="@{tone}"]) {
+    .color(~"on-@{tone}-container");
+    .background-color(~"@{tone}-container");
+    .state-layer-color(~"on-@{tone}-container");
+  }
+
+  :host([variant="@{tone}"][prominent]:not([prominent="false" i])) {
+    .color(~"on-@{tone}");
+    .background-color(@tone);
+    .state-layer-color(~"on-@{tone}");
+  }
 }
+
+.palette(primary);
+.palette(secondary);
+.palette(tertiary);
 
 :host([variant="surface"]) {
   .color(primary);
@@ -77,32 +81,8 @@
   .state-layer-color(primary);
 }
 
-:host([variant="surface"][lowered]) {
+:host([variant="surface"][lowered]:not([lowered="false" i])) {
   .background-color(surface-container-low);
-}
-
-:host([variant="secondary"]) {
-  .color(on-secondary-container);
-  .background-color(secondary-container);
-  .state-layer-color(on-secondary-container);
-}
-
-:host([variant="tertiary"]) {
-  .color(on-tertiary-container);
-  .background-color(tertiary-container);
-  .state-layer-color(on-tertiary-container);
-}
-
-:host([size="small"]) {
-  border-radius: var(--shape-corner-small);
-  .width(40);
-  .height(40);
-}
-
-:host([size="large"]) {
-  border-radius: var(--shape-corner-large);
-  .width(96);
-  .height(96);
 }
 
 :host([disabled]:not([disabled="false" i])),
@@ -112,56 +92,57 @@
 }
 
 :host([disabled]:not([disabled="false" i])) {
-  .color(on-surface, 38%);
-  .background-color(on-surface, 12%);
-  .elevation(0);
+  .color(on-surface, 38%) !important;
+  .background-color(on-surface, 12%) !important;
+  .elevation(0) !important;
+}
+
+.button {
+  width: 100%;
+  padding-inline: calc((var(--mdui-comp-button-size) - var(--icon-size)) / 2);
+  gap: 0;
+  transition-property: gap, padding;
+  .transition-timing-function(emphasized);
+  .transition-duration(medium2);
+}
+
+:host([icon-position="end"]) .button {
+  flex-direction: row-reverse;
+}
+
+// 让展开宽度随插槽和字号变化，无需脚本测量或写入固定宽度。
+.label {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition-property: grid-template-columns, opacity;
+  .transition-timing-function(emphasized);
+  .transition-duration(medium2);
+
+  slot {
+    display: block;
+    overflow: hidden;
+  }
 }
 
 :host([extended]:not([extended="false" i])) {
-  width: auto;
-}
-
-.label {
-  display: inline-flex;
-  .transition(opacity, short2, linear, short2);
-
-  .padding-left(4);
-  .padding-right(4);
-
-  .has-icon & {
-    .margin-left(8);
-
-    :host([size="small"]) & {
-      .margin-left(4);
-    }
-
-    :host([size="large"]) & {
-      .margin-left(16);
-    }
+  .button {
+    padding-inline: var(--mdui-comp-button-padding);
   }
 
-  :host(:not([extended])) &,
-  :host([extended="false" i]) & {
-    opacity: 0;
-    transition-delay: 0ms;
-    .transition-duration(short1);
+  .has-icon {
+    gap: var(--mdui-comp-button-gap);
   }
 
-  :host([size="large"]) & {
-    font-size: unit((36 / 24), em);
+  .label {
+    grid-template-columns: 1fr;
+    opacity: 1;
   }
 }
 
 .icon {
   display: inline-flex;
-
-  // small、normal 为 24px，文案为 14px
-  font-size: unit((24 / 14), em);
-
-  // large 为 36px，文案为 14px
-  :host([size="large"]) & {
-    font-size: unit((36 / 14), em);
-  }
+  font-size: var(--icon-size);
 }
 
 .icon mdui-icon,
@@ -170,16 +151,15 @@
 }
 
 mdui-circular-progress {
-  display: inline-flex;
-  .width(24);
-  .height(24);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  stroke: currentcolor;
+}
 
-  :host([size="large"]) & {
-    .width(36);
-    .height(36);
-  }
-
-  :host([disabled]:not([disabled="false" i])) & {
-    .stroke(on-surface, 38%)
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  .button,
+  .label {
+    transition: none;
   }
 }

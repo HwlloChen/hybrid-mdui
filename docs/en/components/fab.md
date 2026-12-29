@@ -43,9 +43,9 @@ Use `extended` to show the default slot's text in the extended state.
 <mdui-fab extended icon="edit">Compose</mdui-fab>
 ```
 
-### Shape {#example-variant}
+### Variant {#example-variant}
 
-Use the `variant` attribute to set the FAB shape.
+Use the `variant` attribute to set the FAB color scheme.
 
 ```html,example,expandable,playgroundId=265
 <mdui-fab variant="primary" icon="edit"></mdui-fab>
@@ -61,6 +61,7 @@ Use the `size` attribute to set the FAB size.
 ```html,example,expandable,playgroundId=266
 <mdui-fab size="small" icon="edit"></mdui-fab>
 <mdui-fab size="normal" icon="edit"></mdui-fab>
+<mdui-fab size="medium" icon="edit"></mdui-fab>
 <mdui-fab size="large" icon="edit"></mdui-fab>
 ```
 
@@ -81,3 +82,21 @@ Use `disabled` to disable the FAB. Use `loading` to show a loading state.
 <mdui-fab loading icon="edit"></mdui-fab>
 <mdui-fab loading disabled icon="edit"></mdui-fab>
 ```
+
+### Extended sizes and colors {#expressive}
+
+The three Expressive heights of 56, 80 and 96 correspond to `normal` (default), `medium` and `large`. The original MDUI `small` (40) remains available. Extended labels, icons and spacing scale together.
+
+```html,example,expandable
+<mdui-fab extended icon="edit">Compose</mdui-fab>
+<mdui-fab extended size="medium" variant="secondary" prominent icon="edit">Compose</mdui-fab>
+<mdui-fab extended size="large" variant="tertiary" lowered icon-position="end" icon="edit">Compose</mdui-fab>
+```
+
+Use `prominent` for solid primary, secondary or tertiary colors, `lowered` for lower elevation and `icon-position="end"` to move the icon from the default start edge. Customize the icon and medium corner with `--icon-size` and `--shape-corner-medium`. For related actions, use a [FAB menu](/en/docs/2/components/fab-menu).
+
+## Design and implementation {#sources}
+
+Sizing, type and color follow Google and AndroidX. hybrid-mdui adds an adaptive label layout and trailing icons to MDUI’s FAB.
+
+[Google Material 3 · floating-action-button](https://m3.material.io/components/floating-action-button/guidelines) · [Google Material 3 · extended-fab](https://m3.material.io/components/extended-fab/guidelines) · [AndroidX FloatingActionButton.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingActionButton.kt) · [floor/material · Web](https://next.md3.io/components/fab/)

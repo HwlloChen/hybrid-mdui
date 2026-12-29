@@ -2,6 +2,8 @@
 
 分段按钮组件封装了一组按钮，用于提供选项、切换视图或对元素进行排序等。
 
+现有分段按钮继续沿用 MDUI 的 API。根据 [Google Material 3 Expressive 指南](https://m3.material.io/components/segmented-buttons/guidelines)，新界面建议使用[连接式按钮组](/zh-cn/docs/2/components/button-group)，可混排文字按钮和图标按钮。
+
 ## 使用方法 {#usage}
 
 按需导入组件：

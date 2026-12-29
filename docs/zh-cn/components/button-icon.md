@@ -35,9 +35,9 @@ import type { ButtonIcon } from 'mdui/components/button-icon.js';
 </mdui-button-icon>
 ```
 
-### 形状 {#example-variant}
+### 样式 {#example-variant}
 
-使用 `variant` 属性设置图标按钮的形状。
+使用 `variant` 属性设置图标按钮的样式。
 
 ```html,example,expandable,playgroundId=205
 <mdui-button-icon variant="standard" icon="search"></mdui-button-icon>
@@ -45,6 +45,20 @@ import type { ButtonIcon } from 'mdui/components/button-icon.js';
 <mdui-button-icon variant="tonal" icon="search"></mdui-button-icon>
 <mdui-button-icon variant="outlined" icon="search"></mdui-button-icon>
 ```
+
+### 尺寸与形状 {#size-shape}
+
+`size` 可选 `extra-small`、`small`（默认）、`medium`、`large`、`extra-large`，分别对应 32、40、56、96、136 的高度。`shape` 可设为 `round`（默认）或 `square`。按下时圆角收紧，选中时切换形状。
+
+`width` 可选 `narrow`、`default`（默认）或 `wide`，只改变宽度。为图标按钮提供 `aria-label`。
+
+```html,example,expandable
+<mdui-button-icon size="medium" width="narrow" variant="tonal" icon="skip_previous" aria-label="Previous"></mdui-button-icon>
+<mdui-button-icon size="medium" width="wide" variant="filled" shape="square" selectable icon="play_arrow" selected-icon="pause" aria-label="Play"></mdui-button-icon>
+<mdui-button-icon size="medium" variant="tonal" icon="skip_next" aria-label="Next"></mdui-button-icon>
+```
+
+选中状态变化时触发 `change`，原生按钮同步更新 `aria-pressed`。可用 `--button-height`、`--icon-size` 和 `--shape-corner` 自定义高度、图标和圆角。
 
 ### 可选中 {#example-selectable}
 
@@ -86,3 +100,9 @@ import type { ButtonIcon } from 'mdui/components/button-icon.js';
 <mdui-button-icon loading icon="search" variant="tonal"></mdui-button-icon>
 <mdui-button-icon loading disabled icon="search" variant="tonal"></mdui-button-icon>
 ```
+
+## 设计与实现来源 {#sources}
+
+尺寸、形状和切换配色参考 Google 与 AndroidX。hybrid-mdui 复用 MDUI 的按钮、涟漪和图标按钮选择逻辑，通过 Lit 和 Less 实现。
+
+[Google Material 3 · icon-buttons](https://m3.material.io/components/icon-buttons/guidelines) · [AndroidX IconButton.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/IconButton.kt) · [floor/material · Web](https://next.md3.io/components/button-icon/)

@@ -1,0 +1,155 @@
+// 对照 AndroidX Material3 Button / IconButton 各档尺寸令牌。
+.dimensions(@height, @square, @pressed, @outline) {
+  .px(--button-height, @height);
+  .px(--mdui-comp-button-outline, @outline);
+
+  --mdui-comp-button-square: var(~"--mdui-shape-corner-@{square}");
+  --mdui-comp-button-pressed: var(~"--mdui-shape-corner-@{pressed}");
+}
+
+:host {
+  .dimensions(40, medium, small, 1);
+
+  --shape-corner: var(--mdui-shape-corner-full);
+  --mdui-comp-button-width-change: 0px;
+
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  overflow: hidden;
+  height: var(--button-height);
+  text-align: center;
+  border-radius: min(var(--shape-corner), calc(var(--button-height) / 2));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: border-radius, background-color, color, box-shadow, width;
+  .transition-duration(short4);
+  .transition-timing-function(emphasized);
+}
+
+:host([size="extra-small"]) {
+  .dimensions(32, medium, small, 1);
+}
+
+:host([size="medium"]) {
+  .dimensions(56, large, medium, 1);
+}
+
+:host([size="large"]) {
+  .dimensions(96, extra-large, large, 2);
+}
+
+:host([size="extra-large"]) {
+  .dimensions(136, extra-large, large, 3);
+}
+
+:host([shape="square"]),
+:host([selected]:not([selected="false" i])) {
+  --shape-corner: var(--mdui-comp-button-square);
+}
+
+:host([shape="square"][selected]:not([selected="false" i])) {
+  --shape-corner: var(--mdui-shape-corner-full);
+}
+
+:host([pressed]),
+:host(:active) {
+  border-radius: var(--mdui-comp-button-pressed);
+
+}
+
+.button {
+  width: 100%;
+}
+
+.foreground(@color) {
+  .color(@color);
+  .state-layer-color(@color);
+}
+
+:host([variant="filled"]) {
+  .foreground(on-primary);
+  .background-color(primary);
+}
+
+:host([variant="filled"]:is([selectable]:not([selectable="false" i]), [data-group-selectable]):not([selected]:not([selected="false" i]))) {
+  .foreground(on-surface-variant);
+  .background-color(surface-container);
+}
+
+:host([variant="tonal"]) {
+  .foreground(on-secondary-container);
+  .background-color(secondary-container);
+}
+
+:host([variant="tonal"][selected]:not([selected="false" i])) {
+  .foreground(on-secondary);
+  .background-color(secondary);
+}
+
+:host([variant="outlined"]) {
+  border-style: solid;
+  border-width: var(--mdui-comp-button-outline);
+  .border-color(outline-variant);
+  .foreground(on-surface-variant);
+}
+
+:host([variant="outlined"][selected]:not([selected="false" i])) {
+  border-color: transparent;
+  .foreground(inverse-on-surface);
+  .background-color(inverse-surface);
+}
+
+:host([variant="standard"]) {
+  .foreground(on-surface-variant);
+}
+
+:host([variant="elevated"]),
+:host([variant="text"]),
+:host([variant="standard"][selected]:not([selected="false" i])) {
+  .foreground(primary);
+}
+
+:host([variant="elevated"]) {
+  .background-color(surface-container-low);
+}
+
+:host([variant="elevated"][selected]:not([selected="false" i])),
+:host([variant="text"][selected]:not([selected="false" i])) {
+  .foreground(on-primary);
+  .background-color(primary);
+}
+
+:host([disabled]:not([disabled="false" i])),
+:host([loading]:not([loading="false" i])) {
+  cursor: default;
+  pointer-events: none;
+}
+
+:host([disabled]:not([disabled="false" i])) {
+  .color(on-surface, 38%) !important;
+  .elevation(0) !important;
+}
+
+:host([disabled]:not([disabled="false" i]):is([variant="filled"], [variant="tonal"], [variant="elevated"], [selected]:not([selected="false" i], [variant="standard"]))) {
+  .background-color(on-surface, 12%) !important;
+}
+
+:host([variant="outlined"][disabled]:not([disabled="false" i])) {
+  .border-color(on-surface, 12%);
+}
+
+mdui-circular-progress {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  stroke: currentcolor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  :host,
+  :host([pressed]),
+  :host(:active) {
+    transition: none;
+  }
+}

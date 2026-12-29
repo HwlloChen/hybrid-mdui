@@ -19,6 +19,8 @@ const sharedIcons = [
   'indeterminate-check-box',
   'check',
   'clear',
+  'add',
+  'expand-more',
   'content-copy',
   'arrow-right',
   'radio-button-unchecked',

@@ -3,14 +3,12 @@ import { customElement, property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { createRef, ref } from 'lit/directives/ref.js';
 import { HasSlotController } from '@mdui/shared/controllers/has-slot.js';
-import { watch } from '@mdui/shared/decorators/watch.js';
-import { booleanConverter } from '@mdui/shared/helpers/decorator.js';
 import { nothingTemplate } from '@mdui/shared/helpers/template.js';
-import { ButtonBase } from '../button/button-base.js';
+import { ExpressiveButton } from '../button/expressive-button.js';
 import '../icon.js';
 import { style } from './style.js';
 import type { Ripple } from '../ripple/index.js';
-import type { CSSResultGroup, PropertyValues, TemplateResult } from 'lit';
+import type { CSSResultGroup, TemplateResult } from 'lit';
 import type { Ref } from 'lit/directives/ref.js';
 
 /**
@@ -33,14 +31,19 @@ import type { Ref } from 'lit/directives/ref.js';
  * @csspart selected-icon 选中状态的图标
  * @csspart loading - 加载中状态的 `<mdui-circular-progress>` 元素
  *
+ * @cssprop --button-height - 按钮高度
+ * @cssprop --icon-size - 图标大小
  * @cssprop --shape-corner - 组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)
  */
 @customElement('mdui-button-icon')
-export class ButtonIcon extends ButtonBase<ButtonIconEventMap> {
-  public static override styles: CSSResultGroup = [ButtonBase.styles, style];
+export class ButtonIcon extends ExpressiveButton<ButtonIconEventMap> {
+  public static override styles: CSSResultGroup = [
+    ExpressiveButton.styles,
+    style,
+  ];
 
   /**
-   * 图标按钮的形状。可选值包括：
+   * 图标按钮的样式。可选值包括：
    *
    * * `standard`：适用于最低优先级的操作
    * * `filled`：视觉效果强烈，适用于高优先级的操作
@@ -60,31 +63,9 @@ export class ButtonIcon extends ButtonBase<ButtonIconEventMap> {
   @property({ reflect: true })
   public icon?: string;
 
-  /**
-   * 选中状态的 Material Icons 图标名。也可以通过 `slot="selected-icon"` 设置
-   */
-  @property({ reflect: true, attribute: 'selected-icon' })
-  public selectedIcon?: string;
-
-  /**
-   * 是否可选中
-   */
-  @property({
-    type: Boolean,
-    reflect: true,
-    converter: booleanConverter,
-  })
-  public selectable = false;
-
-  /**
-   * 是否已被选中
-   */
-  @property({
-    type: Boolean,
-    reflect: true,
-    converter: booleanConverter,
-  })
-  public selected = false;
+  /** 同一高度下的按钮宽度 */
+  @property({ reflect: true })
+  public width: 'narrow' | 'default' | 'wide' = 'default';
 
   private readonly rippleRef: Ref<Ripple> = createRef();
   private readonly hasSlotController = new HasSlotController(
@@ -95,23 +76,6 @@ export class ButtonIcon extends ButtonBase<ButtonIconEventMap> {
 
   protected override get rippleElement() {
     return this.rippleRef.value!;
-  }
-
-  @watch('selected', true)
-  private onSelectedChange() {
-    this.emit('change');
-  }
-
-  protected override firstUpdated(changedProperties: PropertyValues): void {
-    super.firstUpdated(changedProperties);
-
-    this.addEventListener('click', () => {
-      if (!this.selectable || this.disabled) {
-        return;
-      }
-
-      this.selected = !this.selected;
-    });
   }
 
   protected override render(): TemplateResult {

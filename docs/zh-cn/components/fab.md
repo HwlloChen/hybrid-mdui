@@ -43,9 +43,9 @@ import type { Fab } from 'mdui/components/fab.js';
 <mdui-fab extended icon="edit">Compose</mdui-fab>
 ```
 
-### 形状 {#example-variant}
+### 样式 {#example-variant}
 
-使用 `variant` 属性可以设置 FAB 的形状。
+使用 `variant` 属性可以设置 FAB 的配色。
 
 ```html,example,expandable,playgroundId=265
 <mdui-fab variant="primary" icon="edit"></mdui-fab>
@@ -61,6 +61,7 @@ import type { Fab } from 'mdui/components/fab.js';
 ```html,example,expandable,playgroundId=266
 <mdui-fab size="small" icon="edit"></mdui-fab>
 <mdui-fab size="normal" icon="edit"></mdui-fab>
+<mdui-fab size="medium" icon="edit"></mdui-fab>
 <mdui-fab size="large" icon="edit"></mdui-fab>
 ```
 
@@ -81,3 +82,21 @@ import type { Fab } from 'mdui/components/fab.js';
 <mdui-fab loading icon="edit"></mdui-fab>
 <mdui-fab loading disabled icon="edit"></mdui-fab>
 ```
+
+### 展开尺寸与配色 {#expressive}
+
+MD3 Expressive 的三档高度 56、80 和 96 分别对应 `normal`（默认）、`medium` 和 `large`。保留原 MDUI 的 `small`（40）以兼容旧页面。展开后文字、图标及间距随尺寸调整。
+
+```html,example,expandable
+<mdui-fab extended icon="edit">Compose</mdui-fab>
+<mdui-fab extended size="medium" variant="secondary" prominent icon="edit">Compose</mdui-fab>
+<mdui-fab extended size="large" variant="tertiary" lowered icon-position="end" icon="edit">Compose</mdui-fab>
+```
+
+开启 `prominent` 可将 primary、secondary、tertiary 的容器色换为实色。`lowered` 降低阴影，`icon-position` 可设为 `start`（默认）或 `end`。通过 `--icon-size` 和 `--shape-corner-medium` 调整图标及中号圆角。多个相关操作可使用 [FAB 菜单](/zh-cn/docs/2/components/fab-menu)。
+
+## 设计与实现来源 {#sources}
+
+尺寸、排版与颜色参考 Google 和 AndroidX。hybrid-mdui 在 MDUI 的 FAB 上实现自适应展开布局和末尾图标。
+
+[Google Material 3 · floating-action-button](https://m3.material.io/components/floating-action-button/guidelines) · [Google Material 3 · extended-fab](https://m3.material.io/components/extended-fab/guidelines) · [AndroidX FloatingActionButton.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingActionButton.kt) · [floor/material · Web](https://next.md3.io/components/fab/)

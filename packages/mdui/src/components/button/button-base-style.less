@@ -1,3 +1,10 @@
+:host(:is(mdui-button, mdui-button-icon, mdui-fab)[focus-visible]) {
+  z-index: 1;
+  outline: solid rgb(var(--mdui-color-secondary));
+  .px(outline-width, 3);
+  .px(outline-offset, 2);
+}
+
 .button {
   position: relative;
   display: inline-flex;
@@ -23,4 +30,8 @@
   touch-action: manipulation; // 移除点击延迟触发
   zoom: 1;
   -webkit-user-drag: none;
+}
+
+mdui-circular-progress {
+  --track-color: transparent;
 }

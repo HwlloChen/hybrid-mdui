@@ -1,82 +1,68 @@
 :host {
-  --shape-corner: var(--mdui-shape-corner-none);
+  --indicator-color: rgb(var(--mdui-color-primary));
+  --track-color: rgb(var(--mdui-color-secondary-container));
+  --shape-corner: var(--mdui-shape-corner-full);
 
-  position: relative;
-  display: inline-block;
+  height: var(--height);
+  display: inline-flex;
+  align-items: center;
   width: 100%;
-  overflow: hidden;
-  border-radius: var(--shape-corner);
-  .background-color(surface-container-highest);
-  .height(4);
+  vertical-align: middle;
+  .px(--height, 4);
+
+  stroke: var(--indicator-color);
 }
 
-.determinate,
-.indeterminate {
-  .background-color(primary);
+:host([thick]:not([thick="false" i])) {
+  .px(--height, 8);
 }
 
-.determinate {
+:host([wavy]:not([wavy="false" i])) {
+  .px(--height, 10);
+}
+
+:host([wavy]:not([wavy="false" i])[thick]:not([thick="false" i])) {
+  .px(--height, 14);
+}
+
+:host([show-percentage]:not([show-percentage="false" i])) {
+  min-height: var(--mdui-typescale-label-medium-line-height);
+}
+
+svg {
+  flex: 1;
+  min-width: 0;
   height: 100%;
-  .transition(width, long2, standard);
-}
+  fill: none;
+  stroke-linecap: round;
 
-.indeterminate {
-  &::before {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    background-color: inherit;
-    animation: mdui-comp-progress-indeterminate 2s var(--mdui-motion-easing-linear) infinite;
-    content: " ";
-  }
-
-  &::after {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    background-color: inherit;
-    animation: mdui-comp-progress-indeterminate-short 2s var(--mdui-motion-easing-linear) infinite;
-    content: " ";
+  :host(:not([wavy])) &,
+  :host([wavy="false" i]) & {
+    border-radius: var(--shape-corner);
   }
 }
 
-@keyframes mdui-comp-progress-indeterminate {
-  0% {
-    left: 0;
-    width: 0;
-  }
-
-  50% {
-    left: 30%;
-    width: 70%;
-  }
-
-  75% {
-    left: 100%;
-    width: 0;
-  }
+:host(:dir(rtl)) svg {
+  transform: scaleX(-1);
 }
 
-@keyframes mdui-comp-progress-indeterminate-short {
-  0% {
-    left: 0;
-    width: 0;
-  }
+:host([show-percentage]:not([show-percentage="false" i])) svg {
+  height: var(--height);
+}
 
-  50% {
-    left: 0;
-    width: 0;
-  }
+[part="track"] {
+  stroke: var(--track-color);
+}
 
-  75% {
-    left: 0;
-    width: 25%;
-  }
+[part="stop"] {
+  stroke: none;
+  fill: var(--indicator-color);
+}
 
-  100% {
-    left: 100%;
-    width: 0;
-  }
+[part="percentage"] {
+  .px(margin-inline-start, 12);
+
+  font-variant-numeric: tabular-nums;
+  .typescale(label-medium);
+  .color(on-surface);
 }

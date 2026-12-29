@@ -2,6 +2,8 @@
 
 Segmented button groups combine buttons into a single control. It can present options, switch views, or sort items.
 
+Existing segmented buttons retain the MDUI API. [Google Material 3 Expressive](https://m3.material.io/components/segmented-buttons/guidelines) recommends a [connected button group](/en/docs/2/components/button-group) for new interfaces. It can mix buttons and icon buttons.
+
 ## Usage {#usage}
 
 Import the component:

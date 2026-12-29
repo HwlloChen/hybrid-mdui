@@ -57,7 +57,7 @@ import type { ColorPicker } from 'mdui/components/color-picker.js';
 
 可通过 `::part()` 设置触发按钮 `trigger`、面板 `panel`、选色区域 `plane`、色相滑块 `hue`、HEX 输入框 `hex` 和复制按钮 `copy-button` 的样式。
 
-hybrid-mdui 的选色区域默认高 150px，在独立页面和 iframe 中保持一致。可通过 `::part(plane)` 自定义高度。
+hybrid-mdui 使用 `--panel-width`、`--plane-height` 和 `--shape-corner` 设置面板宽度、选色区域高度与面板圆角。选色区域默认高 9.375rem（150px），独立页面和 iframe 中使用相同的默认值。
 
 ## 功能来源 {#sources}
 

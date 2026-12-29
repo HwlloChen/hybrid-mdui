@@ -2,11 +2,8 @@ import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { createRef, ref } from 'lit/directives/ref.js';
 import cc from 'classcat';
-import { DefinedController } from '@mdui/shared/controllers/defined.js';
 import { HasSlotController } from '@mdui/shared/controllers/has-slot.js';
-import { watch } from '@mdui/shared/decorators/watch.js';
 import { booleanConverter } from '@mdui/shared/helpers/decorator.js';
-import { delay } from '@mdui/shared/helpers/delay.js';
 import { nothingTemplate } from '@mdui/shared/helpers/template.js';
 import { ButtonBase } from '../button/button-base.js';
 import '../icon.js';
@@ -36,6 +33,8 @@ import type { Ref } from 'lit/directives/ref.js';
  *
  * @cssprop --shape-corner-small - `size="small"` 时，组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)
  * @cssprop --shape-corner-normal - `size="normal"` 时，组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)
+ * @cssprop --icon-size - 图标大小
+ * @cssprop --shape-corner-medium - 中型 FAB 的圆角大小
  * @cssprop --shape-corner-large - `size="large"` 时，组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)
  */
 @customElement('mdui-fab')
@@ -43,7 +42,7 @@ export class Fab extends ButtonBase<FabEventMap> {
   public static override styles: CSSResultGroup = [ButtonBase.styles, style];
 
   /**
-   * FAB 的形状，此组件的不同形状之间只有颜色不一样。可选值包括：
+   * FAB 的配色。可选值包括：
    *
    * * `primary`：使用 Primary container 背景色
    * * `surface`：使用 Surface container high 背景色
@@ -61,12 +60,14 @@ export class Fab extends ButtonBase<FabEventMap> {
    * FAB 的大小。可选值包括：
    * * `normal`：普通大小 FAB
    * * `small`：小型 FAB
+   * * `medium`：中型 FAB
    * * `large`：大型 FAB
    */
   @property({ reflect: true })
   public size:
     | /*普通大小 FAB*/ 'normal'
     | /*小型 FAB*/ 'small'
+    | /*中型 FAB*/ 'medium'
     | /*大型 FAB*/ 'large' = 'normal';
 
   /**
@@ -85,47 +86,30 @@ export class Fab extends ButtonBase<FabEventMap> {
   })
   public extended = false;
 
+  /** 使用突出显示的实色背景，surface 除外 */
+  @property({ type: Boolean, reflect: true, converter: booleanConverter })
+  public prominent = false;
+
+  /** 降低阴影高度 */
+  @property({ type: Boolean, reflect: true, converter: booleanConverter })
+  public lowered = false;
+
+  /** 展开时的图标位置 */
+  @property({ attribute: 'icon-position', reflect: true })
+  public iconPosition: 'start' | 'end' = 'start';
+
   private readonly rippleRef: Ref<Ripple> = createRef();
   private readonly hasSlotController = new HasSlotController(this, 'icon');
-  private readonly definedController = new DefinedController(this, {
-    relatedElements: [''],
-  });
 
   protected override get rippleElement() {
     return this.rippleRef.value!;
   }
 
-  /**
-   * extended 变更时，设置动画
-   */
-  @watch('extended')
-  private async onExtendedChange() {
-    const hasUpdated = this.hasUpdated;
-
-    if (this.extended) {
-      this.style.width = `${this.scrollWidth}px`;
-    } else {
-      this.style.width = '';
-    }
-
-    await this.definedController.whenDefined();
-    await this.updateComplete;
-
-    if (this.extended && !hasUpdated) {
-      this.style.width = `${this.scrollWidth}px`;
-    }
-
-    if (!hasUpdated) {
-      // 延迟设置动画，避免首次渲染时也执行动画
-      await delay();
-      this.style.transitionProperty = 'box-shadow, width, bottom, transform'; // bottom, transform 在 bottom-app-bar 中用到
-    }
-  }
-
   protected override render(): TemplateResult {
     const className = cc({
       button: true,
-      'has-icon': this.icon || this.hasSlotController.test('icon'),
+      'has-icon':
+        this.loading || this.icon || this.hasSlotController.test('icon'),
     });
 
     return html`<mdui-ripple
@@ -150,7 +134,7 @@ export class Fab extends ButtonBase<FabEventMap> {
   }
 
   private renderLabel(): TemplateResult {
-    return html`<slot part="label" class="label"></slot>`;
+    return html`<span class="label"><slot part="label"></slot></span>`;
   }
 
   private renderIcon(): TemplateResult {

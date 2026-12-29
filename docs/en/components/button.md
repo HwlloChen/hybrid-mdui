@@ -36,6 +36,34 @@ The `variant` attribute determines the button's appearance.
 <mdui-button variant="text">Text</mdui-button>
 ```
 
+### Size and shape {#size-shape}
+
+Set `size` to `extra-small`, `small` (default), `medium`, `large` or `extra-large` for heights of 32, 40, 56, 96 and 136. Choose `shape="round"` (default) or `shape="square"`. Corners tighten on press and switch shape on selection.
+
+```html,example,expandable
+<mdui-button size="extra-small" icon="add">XS</mdui-button>
+<mdui-button size="small" icon="add">S</mdui-button>
+<mdui-button size="medium" icon="add">M</mdui-button>
+<mdui-button size="large" icon="add">L</mdui-button>
+<mdui-button size="extra-large" icon="add">XL</mdui-button>
+```
+
+### Toggle buttons {#toggle}
+
+Add `selectable` to toggle a persistent selection. Read or set `selected` and use the `selected-icon` attribute or slot to replace the leading icon.
+
+```html,example,expandable
+<mdui-button selectable icon="add" selected-icon="check">Follow</mdui-button>
+<mdui-button selectable selected shape="square" variant="tonal" icon="bookmark_border" selected-icon="bookmark">Save</mdui-button>
+<mdui-button selectable variant="outlined" icon="favorite_border">Like
+  <mdui-icon slot="selected-icon" name="favorite"></mdui-icon>
+</mdui-button>
+```
+
+Selection changes emit `change` and update `aria-pressed` on the native button. Use `--button-height`, `--icon-size` and `--shape-corner` to customize height, icon size and corners.
+
+Use a [button group](/en/docs/2/components/button-group) for related actions or a [split button](/en/docs/2/components/split-button) for a primary action with a menu.
+
 ### Full Width {#example-full-width}
 
 Add the `full-width` attribute to make the button span the entire width of its container.
@@ -69,8 +97,16 @@ Use the `href` attribute to turn the button into a link. The `download`, `target
 
 Use the `disabled` attribute to disable the button. The `loading` attribute displays a loading state.
 
+Following [Material 3 guidance](https://m3.material.io/components/progress-indicators/guidelines), hybrid-mdui uses a thin [circular progress indicator](/en/docs/2/components/circular-progress) with a transparent track in the button’s content color.
+
 ```html,example,expandable,playgroundId=202
 <mdui-button disabled>Disabled</mdui-button>
 <mdui-button loading>Loading</mdui-button>
 <mdui-button loading disabled>Loading & Disabled</mdui-button>
 ```
+
+## Design and implementation {#sources}
+
+Sizes, shapes and toggle colors follow Google and AndroidX. hybrid-mdui builds on MDUI buttons, ripples and icon button selection using Lit and Less.
+
+[Google Material 3 · buttons](https://m3.material.io/components/buttons/guidelines) · [AndroidX Button.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Button.kt) · [AndroidX ToggleButton.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ToggleButton.kt) · [floor/material · Web](https://next.md3.io/components/button/)

@@ -35,9 +35,9 @@ Use the `icon` attribute to specify the Material Icon name. Alternatively, you c
 </mdui-button-icon>
 ```
 
-### Shape {#example-variant}
+### Variant {#example-variant}
 
-The `variant` attribute determines the shape of the icon button.
+The `variant` attribute determines the appearance of the icon button.
 
 ```html,example,expandable,playgroundId=205
 <mdui-button-icon variant="standard" icon="search"></mdui-button-icon>
@@ -45,6 +45,20 @@ The `variant` attribute determines the shape of the icon button.
 <mdui-button-icon variant="tonal" icon="search"></mdui-button-icon>
 <mdui-button-icon variant="outlined" icon="search"></mdui-button-icon>
 ```
+
+### Size and shape {#size-shape}
+
+Set `size` to `extra-small`, `small` (default), `medium`, `large` or `extra-large` for heights of 32, 40, 56, 96 and 136. Choose `shape="round"` (default) or `shape="square"`. Corners tighten on press and switch shape on selection.
+
+Use `width="narrow"`, `default` or `wide` to vary width independently. Provide an accessible name with `aria-label`.
+
+```html,example,expandable
+<mdui-button-icon size="medium" width="narrow" variant="tonal" icon="skip_previous" aria-label="Previous"></mdui-button-icon>
+<mdui-button-icon size="medium" width="wide" variant="filled" shape="square" selectable icon="play_arrow" selected-icon="pause" aria-label="Play"></mdui-button-icon>
+<mdui-button-icon size="medium" variant="tonal" icon="skip_next" aria-label="Next"></mdui-button-icon>
+```
+
+Selection changes emit `change` and update `aria-pressed` on the native button. Use `--button-height`, `--icon-size` and `--shape-corner` to customize height, icon size and corners.
 
 ### Selectable {#example-selectable}
 
@@ -86,3 +100,9 @@ Use the `disabled` attribute to disable the icon button. The `loading` attribute
 <mdui-button-icon loading icon="search" variant="tonal"></mdui-button-icon>
 <mdui-button-icon loading disabled icon="search" variant="tonal"></mdui-button-icon>
 ```
+
+## Design and implementation {#sources}
+
+Sizes, shapes and toggle colors follow Google and AndroidX. hybrid-mdui builds on MDUI buttons, ripples and icon button selection using Lit and Less.
+
+[Google Material 3 · icon-buttons](https://m3.material.io/components/icon-buttons/guidelines) · [AndroidX IconButton.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/IconButton.kt) · [floor/material · Web](https://next.md3.io/components/button-icon/)

@@ -31,6 +31,9 @@ const clamp = (n: number): number => Math.min(1, Math.max(0, n));
  *
  * @event input - 用户选择新颜色时实时触发
  * @event change - 面板关闭时，若颜色与打开时不同则触发
+ * @cssprop --shape-corner - 选色面板圆角
+ * @cssprop --panel-width - 选色面板宽度
+ * @cssprop --plane-height - 选色区域高度
  * @csspart trigger - 打开面板的按钮
  * @csspart panel - 选色面板
  * @csspart plane - 饱和度和明度区域

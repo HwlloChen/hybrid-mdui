@@ -6,7 +6,10 @@ export const docOrigin = 'https://www.mdui.org';
 export const docComponents: Record<string, string[]> = {
   button: ['mdui-button'],
   'button-icon': ['mdui-button-icon'],
+  'button-group': ['mdui-button-group'],
+  'split-button': ['mdui-split-button'],
   fab: ['mdui-fab'],
+  'fab-menu': ['mdui-fab-menu'],
   'segmented-button': ['mdui-segmented-button-group', 'mdui-segmented-button'],
   chip: ['mdui-chip'],
   card: ['mdui-card'],

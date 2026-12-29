@@ -1,0 +1,87 @@
+.dimensions(@width, @icon, @padding, @inner, @active) {
+  .px(--mdui-comp-button-width, @width);
+  .px(--mdui-comp-button-icon, @icon);
+  .px(--mdui-comp-button-trailing-padding, @padding);
+  .px(--inner-corner, @inner);
+  .px(--mdui-comp-button-active, @active);
+}
+
+:host {
+  display: inline-flex;
+  gap: var(--gap);
+  .px(--gap, 2);
+  .dimensions(48, 22, 12, 4, 12);
+}
+
+:host([size="extra-small"]) {
+  .dimensions(48, 22, 10, 4, 8);
+}
+
+:host([size="medium"]) {
+  .dimensions(56, 26, 24, 4, 12);
+}
+
+:host([size="large"]) {
+  .dimensions(96, 38, 48, 8, 20);
+}
+
+:host([size="extra-large"]) {
+  .dimensions(136, 50, 64, 12, 20);
+}
+
+mdui-button,
+mdui-button-icon {
+  --mdui-comp-button-inner: var(--inner-corner);
+
+  border-radius: calc(var(--button-height) / 2);
+
+}
+
+mdui-button {
+  border-start-end-radius: var(--mdui-comp-button-inner);
+  border-end-end-radius: var(--mdui-comp-button-inner);
+}
+
+mdui-button::part(button) {
+  padding-inline-end: var(--mdui-comp-button-trailing-padding);
+}
+
+mdui-button-icon {
+  --icon-size: var(--mdui-comp-button-icon);
+
+  width: var(--mdui-comp-button-width);
+  border-start-start-radius: var(--mdui-comp-button-inner);
+  border-end-start-radius: var(--mdui-comp-button-inner);
+}
+
+mdui-button:is([hover], [pressed], :active),
+mdui-button-icon:is([hover], [pressed], :active) {
+  --mdui-comp-button-inner: var(--mdui-comp-button-active);
+}
+
+:host([variant="elevated"]:not([disabled]:not([disabled="false" i]))) mdui-button-icon {
+  .color(primary);
+  .state-layer-color(primary);
+  .background-color(surface-container-low);
+  .elevation(1);
+}
+
+mdui-icon-expand-more {
+  .transition(transform, medium2, emphasized);
+}
+
+:host([open]:not([open="false" i])) {
+  mdui-button-icon {
+    --mdui-comp-button-inner: calc(var(--button-height) / 2);
+  }
+
+  mdui-icon-expand-more {
+    transform: rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mdui-icon-expand-more {
+    transition: none;
+  }
+}

@@ -24,9 +24,9 @@ import type { Button } from 'mdui/components/button.js';
 
 ## 示例 {#examples}
 
-### 形状 {#example-variant}
+### 样式 {#example-variant}
 
-使用 `variant` 属性设置按钮的形状。
+使用 `variant` 属性设置按钮的样式。
 
 ```html,example,expandable,playgroundId=198
 <mdui-button variant="elevated">Elevated</mdui-button>
@@ -35,6 +35,34 @@ import type { Button } from 'mdui/components/button.js';
 <mdui-button variant="outlined">Outlined</mdui-button>
 <mdui-button variant="text">Text</mdui-button>
 ```
+
+### 尺寸与形状 {#size-shape}
+
+`size` 可选 `extra-small`、`small`（默认）、`medium`、`large`、`extra-large`，分别对应 32、40、56、96、136 的高度。`shape` 可设为 `round`（默认）或 `square`。按下时圆角收紧，选中时切换形状。
+
+```html,example,expandable
+<mdui-button size="extra-small" icon="add">XS</mdui-button>
+<mdui-button size="small" icon="add">S</mdui-button>
+<mdui-button size="medium" icon="add">M</mdui-button>
+<mdui-button size="large" icon="add">L</mdui-button>
+<mdui-button size="extra-large" icon="add">XL</mdui-button>
+```
+
+### 切换按钮 {#toggle}
+
+添加 `selectable` 让按钮在点击后保持选中状态。用 `selected` 读写状态，使用 `selected-icon` 属性或同名插槽替换左侧图标。
+
+```html,example,expandable
+<mdui-button selectable icon="add" selected-icon="check">Follow</mdui-button>
+<mdui-button selectable selected shape="square" variant="tonal" icon="bookmark_border" selected-icon="bookmark">Save</mdui-button>
+<mdui-button selectable variant="outlined" icon="favorite_border">Like
+  <mdui-icon slot="selected-icon" name="favorite"></mdui-icon>
+</mdui-button>
+```
+
+选中状态变化时触发 `change`，原生按钮同步更新 `aria-pressed`。可用 `--button-height`、`--icon-size` 和 `--shape-corner` 自定义高度、图标和圆角。
+
+并列操作可使用[按钮组](/zh-cn/docs/2/components/button-group)，主操作带附加菜单可使用[分裂按钮](/zh-cn/docs/2/components/split-button)。
 
 ### 全宽 {#example-full-width}
 
@@ -69,8 +97,16 @@ import type { Button } from 'mdui/components/button.js';
 
 添加 `disabled` 属性可以禁用按钮；添加 `loading` 属性可以为按钮添加加载中状态。
 
+hybrid-mdui 按照 [Material 3 的按钮进度指引](https://m3.material.io/components/progress-indicators/guidelines)，使用隐藏轨道的细线[环形进度条](/zh-cn/docs/2/components/circular-progress)，指示器颜色跟随按钮内容。
+
 ```html,example,expandable,playgroundId=202
 <mdui-button disabled>Disabled</mdui-button>
 <mdui-button loading>Loading</mdui-button>
 <mdui-button loading disabled>Loading & Disabled</mdui-button>
 ```
+
+## 设计与实现来源 {#sources}
+
+尺寸、形状和切换配色参考 Google 与 AndroidX。hybrid-mdui 复用 MDUI 的按钮、涟漪和图标按钮选择逻辑，通过 Lit 和 Less 实现。
+
+[Google Material 3 · buttons](https://m3.material.io/components/buttons/guidelines) · [AndroidX Button.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Button.kt) · [AndroidX ToggleButton.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ToggleButton.kt) · [floor/material · Web](https://next.md3.io/components/button/)

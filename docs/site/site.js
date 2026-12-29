@@ -81,7 +81,7 @@ function article(source) {
     frame.dataset.example =
       sharedStyles.join('\n') + examples[slot.dataset.slot];
     frame.dataset.min =
-      /dialog|layout|navigation|menu|dropdown|select|snackbar|app-bar|functions/.test(
+      /dialog|layout|navigation|menu|dropdown|select|snackbar|split-button|app-bar|functions/.test(
         path,
       )
         ? 320

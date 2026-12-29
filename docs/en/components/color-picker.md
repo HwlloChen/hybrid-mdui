@@ -57,7 +57,7 @@ Press Tab to move between controls. In the color area, use the left and right ar
 
 Use `::part()` to style the button (`trigger`), panel (`panel`), color area (`plane`), hue slider (`hue`), HEX field (`hex`), and copy button (`copy-button`).
 
-The hybrid-mdui color area defaults to 150px in both standalone pages and iframes. Use `::part(plane)` to customize its height.
+The hybrid-mdui uses `--panel-width`, `--plane-height`, and `--shape-corner` for panel width, color area height, and panel corners. The color area defaults to 9.375rem (150px) in standalone pages and iframes.
 
 ## Implementation sources {#sources}
 
