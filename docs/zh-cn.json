@@ -2385,5 +2385,95 @@
       "--indicator-color": "指示器颜色",
       "--container-color": "容器颜色"
     }
+  },
+  "mdui-skeleton": {
+    "summary": "骨架屏组件",
+    "properties": {
+      "shape": {
+        "description": "占位形状。自动模式读取子元素圆角"
+      },
+      "animation": {
+        "description": "加载动效"
+      },
+      "loaded": {
+        "description": "加载完成后显示内容"
+      }
+    },
+    "slots": {
+      "": "加载完成后显示的内容"
+    },
+    "cssParts": {
+      "placeholder": "占位表面"
+    },
+    "cssProperties": {
+      "--skeleton-color": "占位背景色",
+      "--highlight-color": "扫光颜色",
+      "--shape-corner": "默认圆角"
+    }
+  },
+  "mdui-split-pane": {
+    "summary": "分割面板组件",
+    "properties": {
+      "value": {
+        "description": "起始面板占可用空间的百分比"
+      },
+      "min": {
+        "description": "最小百分比"
+      },
+      "max": {
+        "description": "最大百分比"
+      },
+      "step": {
+        "description": "键盘调整步长"
+      },
+      "orientation": {
+        "description": "水平、垂直或根据容器宽度自动排列"
+      },
+      "detents": {
+        "description": "用空格分隔的吸附位置，支持百分比和像素"
+      },
+      "wrapDetents": {
+        "description": "循环切换吸附位置"
+      },
+      "disabled": {
+        "description": "是否禁用调整"
+      },
+      "label": {
+        "description": "分隔条的无障碍名称"
+      },
+      "valueFormatter": {
+        "description": "自定义读屏百分比说明"
+      },
+      "currentOrientation": {
+        "description": "当前实际排列方向"
+      }
+    },
+    "methods": {
+      "collapse": "将起始面板缩至最小位置",
+      "expand": "将起始面板展开到最大位置",
+      "snapToValue": "调整至指定百分比或最近的吸附位置"
+    },
+    "slots": {
+      "start": "起始面板",
+      "end": "结束面板"
+    },
+    "events": {
+      "beforeinput": "用户调整前触发，可通过 preventDefault() 阻止",
+      "input": "用户调整数值时触发",
+      "change": "用户完成调整后触发"
+    },
+    "cssParts": {
+      "start": "起始面板容器",
+      "end": "结束面板容器",
+      "divider": "可操作的分隔条",
+      "handle": "拖动手柄"
+    },
+    "cssProperties": {
+      "--divider-size": "分隔条占用的空间",
+      "--handle-color": "手柄颜色",
+      "--handle-active-color": "手柄激活颜色",
+      "--handle-length": "手柄长度",
+      "--handle-width": "手柄粗细"
+    }
   }
 }

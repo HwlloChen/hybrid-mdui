@@ -2385,5 +2385,95 @@
       "--indicator-color": "Indicator color.",
       "--container-color": "Container color."
     }
+  },
+  "mdui-skeleton": {
+    "summary": "Skeleton Component.",
+    "properties": {
+      "shape": {
+        "description": "Use the computed corner radius of each child with `auto`, or select a fixed shape."
+      },
+      "animation": {
+        "description": "Choose a wave, a pulse or no motion."
+      },
+      "loaded": {
+        "description": "Reveal the content and allow interaction."
+      }
+    },
+    "slots": {
+      "": "Content to reveal when loaded."
+    },
+    "cssParts": {
+      "placeholder": "Placeholder surface."
+    },
+    "cssProperties": {
+      "--skeleton-color": "Placeholder fill.",
+      "--highlight-color": "Wave highlight.",
+      "--shape-corner": "Default corner radius."
+    }
+  },
+  "mdui-split-pane": {
+    "summary": "Split Pane Component.",
+    "properties": {
+      "value": {
+        "description": "Percentage of the space available to the start pane, excluding the divider."
+      },
+      "min": {
+        "description": "Minimum percentage."
+      },
+      "max": {
+        "description": "Maximum percentage."
+      },
+      "step": {
+        "description": "Arrow key increment in percentage points."
+      },
+      "orientation": {
+        "description": "Arrange the panes side by side, stack them, or adapt to the container width."
+      },
+      "detents": {
+        "description": "Space-separated snap points in percentages or pixels."
+      },
+      "wrapDetents": {
+        "description": "Cycle from the last snap point to the first."
+      },
+      "disabled": {
+        "description": "Disable interactive resizing."
+      },
+      "label": {
+        "description": "Accessible name of the separator."
+      },
+      "valueFormatter": {
+        "description": "Function that returns accessible value text for the start percentage."
+      },
+      "currentOrientation": {
+        "description": "Resolved orientation (read-only)."
+      }
+    },
+    "methods": {
+      "collapse": "Move to the first available position.",
+      "expand": "Move to the last available position.",
+      "snapToValue": "Move to the given percentage or the closest snap point."
+    },
+    "slots": {
+      "start": "Start pane.",
+      "end": "End pane."
+    },
+    "events": {
+      "beforeinput": "Fires before a user adjustment. Call `preventDefault()` to veto the proposed `event.detail.value`.",
+      "input": "Fires when user interaction updates the value.",
+      "change": "Fires when the user finishes resizing and the value has changed."
+    },
+    "cssParts": {
+      "start": "Start pane.",
+      "end": "End pane.",
+      "divider": "Interactive separator.",
+      "handle": "Drag handle."
+    },
+    "cssProperties": {
+      "--divider-size": "Space reserved for the separator.",
+      "--handle-color": "Handle color.",
+      "--handle-active-color": "Active handle color.",
+      "--handle-length": "Handle length.",
+      "--handle-width": "Handle thickness."
+    }
   }
 }

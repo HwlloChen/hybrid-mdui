@@ -1,0 +1,89 @@
+:host {
+  --skeleton-color: rgb(var(--mdui-color-surface-container-highest));
+  --highlight-color: rgba(var(--mdui-color-on-surface), 0.09);
+  --shape-corner: var(--mdui-shape-corner-small);
+
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+:host(:empty) {
+  display: block;
+  height: 1em;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+:host([shape="circular"]) {
+  --shape-corner: var(--mdui-shape-corner-full);
+}
+
+:host([shape="square"]) {
+  --shape-corner: 0;
+}
+
+slot[inert] {
+  visibility: hidden;
+}
+
+slot[inert]::slotted(*) {
+  opacity: 0;
+}
+
+.layer,
+.fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[part="placeholder"] {
+  position: absolute;
+  overflow: hidden;
+  background: var(--skeleton-color);
+  border-radius: var(--shape-corner);
+}
+
+:host([loaded]:not([loaded="false" i])) .layer {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  slot:not([inert]) + .layer {
+    .transition(opacity, medium2, standard);
+  }
+
+  :host([animation="wave"]) slot[inert] + .layer [part="placeholder"]::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, var(--highlight-color), transparent 80%);
+    animation: wave 1.6s ease-in-out infinite;
+    content: "";
+  }
+
+  :host([animation="wave"]:dir(rtl)) slot[inert] + .layer [part="placeholder"]::after {
+    animation-direction: reverse;
+  }
+
+  :host([animation="pulse"]) slot[inert] + .layer {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  [part="placeholder"] {
+    background: GrayText;
+  }
+}
+
+@keyframes wave {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes pulse {
+  50% { opacity: 0.45; }
+}

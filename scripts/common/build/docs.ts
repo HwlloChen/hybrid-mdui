@@ -28,6 +28,8 @@ export const docComponents: Record<string, string[]> = {
   'linear-progress': ['mdui-linear-progress'],
   'circular-progress': ['mdui-circular-progress'],
   'loading-indicator': ['mdui-loading-indicator'],
+  skeleton: ['mdui-skeleton'],
+  'split-pane': ['mdui-split-pane'],
   'color-picker': ['mdui-color-picker'],
   dialog: ['mdui-dialog'],
   divider: ['mdui-divider'],

@@ -1,0 +1,111 @@
+:host {
+  --handle-color: rgb(var(--mdui-color-outline));
+  --handle-active-color: rgb(var(--mdui-color-primary));
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  .px(--divider-size, 24);
+  .px(--handle-length, 48);
+  .px(--handle-width, 4);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.vertical {
+  flex-direction: column;
+}
+
+[part="start"],
+[part="end"] {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+[part="end"] {
+  flex: 1;
+}
+
+[part="divider"] {
+  display: flex;
+  flex: 0 0 var(--divider-size);
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: col-resize;
+}
+
+.vertical [part="divider"] {
+  cursor: row-resize;
+}
+
+[part="handle"] {
+  flex: none;
+  width: var(--handle-width);
+  height: var(--handle-length);
+  background: var(--handle-color);
+  .shape-corner(full);
+  .transition(transform, short3, standard);
+}
+
+.vertical [part="handle"] {
+  width: var(--handle-length);
+  height: var(--handle-width);
+}
+
+.dragging [part="handle"] {
+  background: var(--handle-active-color);
+  transform: scale(2.5, 1.08);
+}
+
+.vertical.dragging [part="handle"] {
+  transform: scale(1.08, 2.5);
+}
+
+[part="divider"]:focus-visible [part="handle"] {
+  outline: 0.125rem solid var(--handle-active-color);
+  outline-offset: 0.125rem;
+}
+
+[part="divider"][aria-disabled="true"] {
+  touch-action: auto;
+  cursor: default;
+  opacity: 0.38;
+}
+
+[part="divider"][aria-disabled="false"]:is(:hover, :focus-visible) [part="handle"] {
+  background: var(--handle-active-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layout:not(.dragging) [part="start"] {
+    .transition(flex-basis, medium2, emphasized);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [part="handle"] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [part="handle"] {
+    background: ButtonText;
+  }
+}

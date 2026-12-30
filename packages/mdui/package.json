@@ -19,6 +19,7 @@
     "jq.{js,d.ts}",
     "jsx.{en,zh-cn}.d.ts",
     "LICENSE",
+    "LICENSE.m3e",
     "mdui.css",
     "mdui.{js,d.ts}",
     "mdui.esm.{js,d.ts}",
