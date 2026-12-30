@@ -25,12 +25,13 @@ export class AppModule {}
 Once this is set up, you can import mdui components into your Angular component code.
 
 ```js
+import 'mdui/components/button.js';
 import { Dialog } from 'mdui/components/dialog.js';
 
 @Component({
   selector: 'app-dialog-example',
   template: `<div id="page">
-    <button (click)="openDialog()">Open Dialog</button>
+    <mdui-button (click)="openDialog()">Open Dialog</mdui-button>
     <mdui-dialog #dialog headline="Dialog Title">Dialog Content</mdui-dialog>
   </div>`
 })

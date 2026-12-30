@@ -43,7 +43,6 @@ body {
 .appbar .divider {
   height: 0.875rem;
   align-self: center;
-  border-inline-end: 1px solid rgb(var(--mdui-color-outline));
   transform: rotate(15deg);
 }
 .appbar .spacer {
@@ -87,20 +86,12 @@ body {
 .drawer .list {
   margin: 0 0.5rem;
 }
-.search {
-  display: block;
+.search-container {
   position: sticky;
   top: 0;
   z-index: 1;
   padding: 1rem 1rem 0.5rem;
   background: inherit;
-}
-.search::part(container) {
-  height: 2.75rem;
-  border-radius: var(--mdui-shape-corner-full);
-}
-.search::part(input) {
-  padding-block: 0;
 }
 .drawer .arrow {
   transition: transform var(--mdui-motion-duration-short3)

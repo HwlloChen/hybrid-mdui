@@ -25,12 +25,13 @@ export class AppModule {}
 配置完成后，我们就可以在 Angular 组件代码中引入并使用 mdui 组件了：
 
 ```js
+import 'mdui/components/button.js';
 import { Dialog } from 'mdui/components/dialog.js';
 
 @Component({
   selector: 'app-dialog-example',
   template: `<div id="page">
-    <button (click)="openDialog()">Open Dialog</button>
+    <mdui-button (click)="openDialog()">Open Dialog</mdui-button>
     <mdui-dialog #dialog headline="Dialog Title">Dialog Content</mdui-dialog>
   </div>`
 })

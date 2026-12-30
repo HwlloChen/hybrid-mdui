@@ -78,7 +78,7 @@ function shell(applyAppearance) {
       <mdui-top-app-bar class="appbar" scroll-behavior="elevate" order="1">
         <mdui-button-icon id="menu" icon="menu--rounded" aria-label="${t('菜单', 'Menu')}"></mdui-button-icon>
         <a href="${link()}" class="title"><img src="${logo}" width="32" height="32" alt=""><span>hybrid-mdui</span></a>
-        <span class="divider"></span>
+        <mdui-divider vertical class="divider"></mdui-divider>
         <a href="${link()}" class="subtitle">${t('文档', 'Docs')}</a>
         <div class="spacer"></div>
         <mdui-tooltip content="${language}">
@@ -90,7 +90,10 @@ function shell(applyAppearance) {
         </mdui-tooltip>
       </mdui-top-app-bar>
       <mdui-navigation-drawer class="drawer" close-on-esc close-on-overlay-click order="2">
-        <mdui-text-field class="search" icon="search" clearable placeholder="${search}" aria-label="${search}" variant="outlined"></mdui-text-field>
+        <div class="search-container" role="search">
+          <mdui-text-field class="search" type="search" variant="outlined" icon="search"
+            label="${search}" aria-label="${search}" clearable></mdui-text-field>
+        </div>
         <mdui-list class="list"></mdui-list>
       </mdui-navigation-drawer>
       <mdui-layout-main class="layout-main"><div class="main"></div></mdui-layout-main>
@@ -109,6 +112,11 @@ function shell(applyAppearance) {
       drawer.open = false;
   };
   field.oninput = () => navigate(field.value.trim());
+  field.onkeydown = (event) => {
+    if (event.key === 'Enter' && !event.isComposing && field.value.trim()) {
+      $('.drawer .list mdui-list-item[href]')?.click();
+    }
+  };
   document.onkeydown = (event) => {
     if (
       event.key === '/' &&
