@@ -58,3 +58,5 @@ mdui 不依赖任何第三方库，引入上述文件后，就能正常工作了
 本站直接使用 [MDUI 2 的文档和双语 API 数据](https://github.com/zdhxiong/mdui/tree/v2/docs)、[组件清单和文档构建工具](https://github.com/zdhxiong/mdui/tree/v2/scripts/common/build)及本仓库的 MDUI 组件。
 
 顶栏、抽屉、章节导航、示例折叠和 API 表格依据 [MDUI 2 稳定站](https://www.mdui.org/zh-cn/docs/2/components/linear-progress) 的[页面脚本](https://cdn.w3cbus.com/mdui/docs-2/assets/docs-DPuaXQ95.js)和[样式](https://cdn.w3cbus.com/mdui/docs-2/assets/docs-DUP69ylf.css)还原。主题选择参考[稳定站共享组件](https://cdn.w3cbus.com/mdui/docs-2/assets/shared-9NDmpxvJ.js)，使用 [setTheme](/zh-cn/docs/2/functions/setTheme) 和 [setColorScheme](/zh-cn/docs/2/functions/setColorScheme)。hybrid-mdui 使用 [markdown-it](https://github.com/markdown-it/markdown-it) 渲染正文，自行实现静态路由、搜索、独立示例预览和跨示例主题同步，选色使用 [ColorPicker](/zh-cn/docs/2/components/color-picker)。
+
+每次推送到 `v2` 分支时，[文档部署工作流](https://github.com/HwlloChen/hybrid-mdui/actions/workflows/pages.yml) 会使用 [GitHub Pages 官方 Actions](https://docs.github.com/zh/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) 构建并发布本站。
