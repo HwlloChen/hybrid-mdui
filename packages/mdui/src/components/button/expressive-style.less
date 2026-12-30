@@ -52,10 +52,8 @@
   --shape-corner: var(--mdui-shape-corner-full);
 }
 
-:host([pressed]),
-:host(:active) {
+:host(:is([pressed], :active):not([variant="elevated"], [variant="text"])) {
   border-radius: var(--mdui-comp-button-pressed);
-
 }
 
 .button {

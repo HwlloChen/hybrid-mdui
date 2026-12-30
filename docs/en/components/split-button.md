@@ -45,11 +45,14 @@ Focus the arrow and press Down to open the menu. Press Escape to close it.
 ## API {#api}
 
 - The default slot provides the primary label. Set `icon` for its icon. Supply one `mdui-menu` in the `menu` slot and name the arrow with `menu-label`.
+- With `elevated`, the inner corners stay fixed on hover and press. Opening the menu still changes the trailing button’s shape.
 - `variant` accepts `filled` (default), `tonal`, `outlined` or `elevated`. The five button sizes apply with `small` as default. Both `disabled` and `loading` disable both halves.
 - Listen for `action` for the main operation. Control the menu with `open` and listen for `open` and `close` events.
 - Set `--gap` and `--inner-corner` for spacing and inner corners. CSS parts are `leading` and `trailing`.
 
 ## Design and implementation {#sources}
+
+The exceptions for pressed corners follow the [hybrid-mdui button rules](/en/docs/2/components/button#size-shape).
 
 Proportions, inner corners and arrow rotation follow Google and AndroidX. hybrid-mdui combines MDUI buttons, an icon button, dropdown and menu with a separate primary action event.
 

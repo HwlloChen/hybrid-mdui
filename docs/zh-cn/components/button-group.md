@@ -47,11 +47,14 @@ import 'mdui/components/button-group.js';
 ## API {#api}
 
 - 默认插槽接收 `mdui-button` 和 `mdui-button-icon`。在子按钮上设置 `size`、`variant` 等样式。
+- 连接式组中的 `elevated` 和 `text` 按钮按下时保持圆角。
 - `variant` 默认为 `standard`，也可以设为 `connected`。标准组按下项增宽约 15%，相邻项分摊变化。
 - 省略 `selects` 时按钮各自独立。单选 `single` 的 `value` 为字符串，多选 `multiple` 为字符串数组。每项必须设置唯一且非空的 `value`。设置 `required` 且没有初始值时，默认选择首个可用项。
 - 用户改变选择时，组触发一次 `change`。使用 `--gap`、`--inner-corner` 调整间距、连接处圆角。
 
 ## 设计与实现来源 {#sources}
+
+按压圆角的例外沿用 hybrid-mdui 的[按钮规则](/zh-cn/docs/2/components/button#size-shape)。
 
 按压比例与连接圆角参考 Google 和 AndroidX。hybrid-mdui 沿用 MDUI 分段按钮的选择接口，自行实现插槽管理与键盘操作。
 

@@ -47,11 +47,14 @@ For multiple selection, set an array in JavaScript. Use Left and Right to move f
 ## API {#api}
 
 - Place `mdui-button` and `mdui-button-icon` in the default slot. Set `size` and `variant` on individual buttons.
+- In connected groups, `elevated` and `text` buttons keep their corners on press.
 - Group `variant` is `standard` (default) or `connected`. The pressed standard button grows by about 15% while its neighbors shrink.
 - Omit `selects` for independent actions. Use a string `value` for `single` and a string array for `multiple`. Give each item a unique nonempty `value`. With `required` and no initial value, the first available item is selected.
 - The group emits one `change` per user selection change. Set `--gap` and `--inner-corner` for spacing and inner corners.
 
 ## Design and implementation {#sources}
+
+The exceptions for pressed corners follow the [hybrid-mdui button rules](/en/docs/2/components/button#size-shape).
 
 Press expansion and connected corners follow Google and AndroidX. hybrid-mdui implements slot management and keyboard handling using MDUI’s segmented selection conventions.
 

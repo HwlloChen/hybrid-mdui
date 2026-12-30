@@ -38,7 +38,7 @@ The `variant` attribute determines the button's appearance.
 
 ### Size and shape {#size-shape}
 
-Set `size` to `extra-small`, `small` (default), `medium`, `large` or `extra-large` for heights of 32, 40, 56, 96 and 136. Choose `shape="round"` (default) or `shape="square"`. Corners tighten on press and switch shape on selection.
+Set `size` to `extra-small`, `small` (default), `medium`, `large` or `extra-large` for heights of 32, 40, 56, 96 and 136. Choose `shape="round"` (default) or `shape="square"`. Press and hold the buttons above to compare their corners. `elevated` and `text` keep their corner radii. Other variants tighten their corners on press. Selecting a toggle button still switches its shape.
 
 ```html,example,expandable
 <mdui-button size="extra-small" icon="add">XS</mdui-button>
@@ -108,5 +108,7 @@ Following [Material 3 guidance](https://m3.material.io/components/progress-indic
 ## Design and implementation {#sources}
 
 Sizes, shapes and toggle colors follow Google and AndroidX. hybrid-mdui builds on MDUI buttons, ripples and icon button selection using Lit and Less.
+
+For `elevated` and `text`, hybrid-mdui preserves the corner radii on press as in [MDUI 2 buttons](https://github.com/zdhxiong/mdui/tree/v2/packages/mdui/src/components/button).
 
 [Google Material 3 · buttons](https://m3.material.io/components/buttons/guidelines) · [AndroidX Button.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Button.kt) · [AndroidX ToggleButton.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ToggleButton.kt) · [floor/material · Web](https://next.md3.io/components/button/)

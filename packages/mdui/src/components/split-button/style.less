@@ -54,8 +54,7 @@ mdui-button-icon {
   border-end-start-radius: var(--mdui-comp-button-inner);
 }
 
-mdui-button:is([hover], [pressed], :active),
-mdui-button-icon:is([hover], [pressed], :active) {
+:host(:not([variant="elevated"])) :is(mdui-button, mdui-button-icon):is([hover], [pressed], :active) {
   --mdui-comp-button-inner: var(--mdui-comp-button-active);
 }
 

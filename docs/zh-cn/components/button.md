@@ -38,7 +38,7 @@ import type { Button } from 'mdui/components/button.js';
 
 ### 尺寸与形状 {#size-shape}
 
-`size` 可选 `extra-small`、`small`（默认）、`medium`、`large`、`extra-large`，分别对应 32、40、56、96、136 的高度。`shape` 可设为 `round`（默认）或 `square`。按下时圆角收紧，选中时切换形状。
+`size` 可选 `extra-small`、`small`（默认）、`medium`、`large`、`extra-large`，分别对应 32、40、56、96、136 的高度。`shape` 可设为 `round`（默认）或 `square`。按住上方示例中的按钮可对比圆角变化。`elevated` 和 `text` 保持原有圆角，其他样式的圆角会收紧。可选按钮仍会在选中时切换形状。
 
 ```html,example,expandable
 <mdui-button size="extra-small" icon="add">XS</mdui-button>
@@ -108,5 +108,7 @@ hybrid-mdui 按照 [Material 3 的按钮进度指引](https://m3.material.io/com
 ## 设计与实现来源 {#sources}
 
 尺寸、形状和切换配色参考 Google 与 AndroidX。hybrid-mdui 复用 MDUI 的按钮、涟漪和图标按钮选择逻辑，通过 Lit 和 Less 实现。
+
+hybrid-mdui 的 `elevated` 和 `text` 沿用 [MDUI 2 按钮](https://github.com/zdhxiong/mdui/tree/v2/packages/mdui/src/components/button) 按下时保持圆角的行为。
 
 [Google Material 3 · buttons](https://m3.material.io/components/buttons/guidelines) · [AndroidX Button.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Button.kt) · [AndroidX ToggleButton.kt](https://github.com/androidx/androidx/blob/9966710124e9270bdae927716a5dad7646f54545/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ToggleButton.kt) · [floor/material · Web](https://next.md3.io/components/button/)
