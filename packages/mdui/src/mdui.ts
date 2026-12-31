@@ -38,6 +38,7 @@ export * from './components/radio.js';
 export * from './components/radio-group.js';
 export * from './components/range-slider.js';
 export * from './components/ripple.js';
+export * from './components/search.js';
 export * from './components/segmented-button.js';
 export * from './components/segmented-button-group.js';
 export * from './components/select.js';

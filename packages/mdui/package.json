@@ -20,6 +20,7 @@
     "jsx.{en,zh-cn}.d.ts",
     "LICENSE",
     "LICENSE.m3e",
+    "LICENSE.floor",
     "mdui.css",
     "mdui.{js,d.ts}",
     "mdui.esm.{js,d.ts}",

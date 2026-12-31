@@ -13,6 +13,7 @@ export const docComponents: Record<string, string[]> = {
   'segmented-button': ['mdui-segmented-button-group', 'mdui-segmented-button'],
   chip: ['mdui-chip'],
   card: ['mdui-card'],
+  search: ['mdui-search'],
   checkbox: ['mdui-checkbox'],
   radio: ['mdui-radio-group', 'mdui-radio'],
   switch: ['mdui-switch'],

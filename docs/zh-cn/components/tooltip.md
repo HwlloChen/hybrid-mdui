@@ -185,3 +185,26 @@ import type { Tooltip } from 'mdui/components/tooltip.js';
   <mdui-button>button</mdui-button>
 </mdui-tooltip>
 ```
+
+### 动态替换触发元素 {#dynamic-trigger}
+
+只有默认插槽中的第一个有效元素会触发提示。可以先放标题，再添加或替换按钮。将鼠标移回按钮会取消待执行的关闭操作，禁用提示会取消待执行的打开操作。对 `open` 或 `close` 事件调用 `preventDefault()` 会保留原来的显示状态。
+
+```html,example,expandable
+<mdui-tooltip variant="rich" content="将此页面加入收藏">
+  <span slot="headline">收藏</span>
+  <mdui-button>收藏</mdui-button>
+</mdui-tooltip>
+<mdui-button variant="text">替换按钮</mdui-button>
+<script>
+  const tip = document.querySelector('mdui-tooltip');
+  tip.nextElementSibling.onclick = () => {
+    const button = document.createElement('mdui-button');
+    button.textContent = '收藏';
+    button.variant = tip.lastElementChild.variant === 'tonal' ? 'filled' : 'tonal';
+    tip.lastElementChild.replaceWith(button);
+  };
+</script>
+```
+
+hybrid-mdui 在 [MDUI 2 Tooltip](https://github.com/zdhxiong/mdui/blob/v2/packages/mdui/src/components/tooltip/index.ts) 基础上使用 `slotchange` 更新监听器，并在支持 [Popover API](https://developer.mozilla.org/docs/Web/API/Popover_API) 的浏览器中将提示显示在顶层，避免父容器裁剪。

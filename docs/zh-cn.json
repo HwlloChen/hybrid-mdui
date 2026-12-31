@@ -484,17 +484,45 @@
       },
       "disabled": {
         "description": "是否禁用"
+      },
+      "headline": {
+        "description": "卡片标题，也可使用 headline 插槽"
+      },
+      "subhead": {
+        "description": "副标题，也可使用 subhead 插槽"
+      },
+      "padded": {
+        "description": "为正文增加标准内边距"
+      },
+      "selectable": {
+        "description": "点击时切换选中状态。设置 href 时优先作为链接"
+      },
+      "selected": {
+        "description": "是否选中"
       }
     },
     "events": {
       "focus": "获得焦点时触发",
-      "blur": "失去焦点时触发"
+      "blur": "失去焦点时触发",
+      "change": "用户切换选中状态时触发"
     },
     "slots": {
-      "": "卡片的内容"
+      "": "卡片的内容",
+      "media": "顶部图片或视频",
+      "avatar": "标题前的头像或图标",
+      "headline": "标题",
+      "subhead": "副标题",
+      "actions": "底部操作，位于卡片链接之外"
     },
     "cssProperties": {
-      "--shape-corner": "组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)"
+      "--shape-corner": "组件的圆角大小。可以指定一个具体的像素值；但更推荐引用[设计令牌](/zh-cn/docs/2/styles/design-tokens#shape-corner)",
+      "--card-padding": "标题和正文的内边距",
+      "--selected-color": "选中时的背景色"
+    },
+    "cssParts": {
+      "header": "标题区",
+      "body": "正文",
+      "actions": "操作区"
     }
   },
   "mdui-checkbox": {
@@ -2474,6 +2502,93 @@
       "--handle-active-color": "手柄激活颜色",
       "--handle-length": "手柄长度",
       "--handle-width": "手柄粗细"
+    }
+  },
+  "mdui-search": {
+    "summary": "搜索组件",
+    "properties": {
+      "variant": {
+        "description": "搜索栏与结果区域的组合方式"
+      },
+      "viewMode": {
+        "description": "停靠、全屏或按视口自动切换"
+      },
+      "value": {
+        "description": "当前搜索内容"
+      },
+      "defaultValue": {
+        "description": "重置表单时恢复的值"
+      },
+      "name": {
+        "description": "表单字段名"
+      },
+      "form": {
+        "description": "关联表单的 id"
+      },
+      "placeholder": {
+        "description": "占位文本"
+      },
+      "label": {
+        "description": "输入框的无障碍名称，默认使用占位文本"
+      },
+      "emptyText": {
+        "description": "无匹配建议时的文本"
+      },
+      "suggestions": {
+        "description": "搜索建议。可在 input 事件中替换此数组"
+      },
+      "filter": {
+        "description": "是否根据输入内容筛选建议"
+      },
+      "clearable": {
+        "description": "是否提供清空按钮"
+      },
+      "expandOnFocus": {
+        "description": "是否在聚焦时展开"
+      },
+      "disabled": {
+        "description": "是否禁用"
+      },
+      "open": {
+        "description": "是否展开"
+      }
+    },
+    "methods": {
+      "focus": "聚焦搜索框",
+      "blur": "移除焦点",
+      "expand": "展开搜索视图",
+      "collapse": "收起搜索视图",
+      "clear": "清空并重新聚焦",
+      "submit": "提交当前查询",
+      "checkValidity": "检查有效性",
+      "reportValidity": "显示验证信息",
+      "setCustomValidity": "设置自定义验证信息"
+    },
+    "slots": {
+      "": "自定义结果，未设置 suggestions 时显示",
+      "icon": "收起时的前置图标",
+      "actions": "尾部操作或头像"
+    },
+    "events": {
+      "input": "用户输入或清空时触发",
+      "clear": "用户清空搜索内容时触发",
+      "submit": "提交查询时触发，可取消自动收起",
+      "suggestion-select": "选择建议项时触发，detail 包含所选项",
+      "expand": "展开搜索视图时触发",
+      "collapse": "收起搜索视图时触发"
+    },
+    "cssParts": {
+      "bar": "搜索栏",
+      "input": "输入框",
+      "results": "搜索结果区域",
+      "back-button": "返回按钮",
+      "clear-button": "清空按钮"
+    },
+    "cssProperties": {
+      "--bar-height": "搜索栏高度",
+      "--container-color": "搜索栏和结果区域的背景色",
+      "--shape-corner": "搜索栏圆角",
+      "--results-max-height": "停靠时的结果区域最大高度"
     }
   }
 }

@@ -1,5 +1,9 @@
 import { html } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import {
+  customElement,
+  property,
+  queryAssignedElements,
+} from 'lit/decorators.js';
 import { createRef, ref } from 'lit/directives/ref.js';
 import { when } from 'lit/directives/when.js';
 // eslint-disable-next-line import/extensions
@@ -13,7 +17,6 @@ import '@mdui/jq/methods/width.js';
 import { MduiElement } from '@mdui/shared/base/mdui-element.js';
 import { DefinedController } from '@mdui/shared/controllers/defined.js';
 import { HasSlotController } from '@mdui/shared/controllers/has-slot.js';
-import { HoverController } from '@mdui/shared/controllers/hover.js';
 import { watch } from '@mdui/shared/decorators/watch.js';
 import { animateTo, stopAnimations } from '@mdui/shared/helpers/animate.js';
 import { booleanConverter } from '@mdui/shared/helpers/decorator.js';
@@ -22,7 +25,7 @@ import { observeResize } from '@mdui/shared/helpers/observeResize.js';
 import { componentStyle } from '@mdui/shared/lit-styles/component-style.js';
 import { style } from './style.js';
 import type { ObserveResize } from '@mdui/shared/helpers/observeResize.js';
-import type { CSSResultGroup, TemplateResult, PropertyValues } from 'lit';
+import type { CSSResultGroup, PropertyValues, TemplateResult } from 'lit';
 import type { Ref } from 'lit/directives/ref.js';
 
 /**
@@ -169,8 +172,13 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
   })
   public open = false;
 
+  // 仅默认插槽的第一个非样式元素可以触发提示。
+  @queryAssignedElements({ selector: ':not(style)' })
+  private readonly targets!: HTMLElement[];
+
   private observeResize?: ObserveResize;
-  private overflowAncestors?: ReturnType<typeof getOverflowAncestors>; // todo 后续改用 floating-ui 实现
+  private boundTarget?: HTMLElement;
+  private listeners?: AbortController;
   private hoverTimeout!: number;
   private readonly popupRef: Ref<HTMLElement> = createRef();
   private readonly hasSlotController = new HasSlotController(
@@ -178,7 +186,6 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
     'headline',
     'action',
   );
-  private readonly hoverController = new HoverController(this, this.popupRef);
   private readonly definedController = new DefinedController(this, {
     needDomReady: true,
   });
@@ -196,15 +203,8 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
     this.onMouseLeave = this.onMouseLeave.bind(this);
   }
 
-  /**
-   * 获取第一个非 <style> 和 content slot 的子元素，作为 tooltip 的目标元素
-   */
-  private get target(): HTMLElement {
-    return [...(this.children as unknown as HTMLElement[])].find(
-      (el) =>
-        el.tagName.toLowerCase() !== 'style' &&
-        el.getAttribute('slot') !== 'content',
-    )!;
+  private get target() {
+    return this.targets[0];
   }
 
   @watch('placement', true)
@@ -228,6 +228,11 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
     if (this.open) {
       await this.definedController.whenDefined();
 
+      if (!this.isConnected || !this.open || this.disabled || !this.target) {
+        this.open = false;
+        return;
+      }
+
       // 先关闭页面中所有其他相同 variant 的 tooltip
       $(`mdui-tooltip[variant="${this.variant}"]`)
         .filter((_, element) => element !== this)
@@ -235,13 +240,6 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
 
       if (!hasUpdated) {
         await this.updateComplete;
-      }
-
-      if (hasUpdated) {
-        const eventProceeded = this.emit('open', { cancelable: true });
-        if (!eventProceeded) {
-          return;
-        }
       }
 
       const popup = this.popupRef.value;
@@ -253,6 +251,9 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
         return;
       }
       popup.hidden = false;
+      // 使用顶层显示，避免有 transform 或 overflow 的祖先裁剪提示。
+      if (popup.showPopover && !popup.matches(':popover-open'))
+        popup.showPopover();
       this.updatePositioner();
       await animateTo(
         popup,
@@ -263,7 +264,7 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
         },
       );
 
-      if (hasUpdated) {
+      if (hasUpdated && this.open && this.popupRef.value === popup) {
         this.emit('opened');
       }
 
@@ -271,12 +272,7 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
     }
 
     // 关闭
-    if (!this.open && hasUpdated) {
-      const eventProceeded = this.emit('close', { cancelable: true });
-      if (!eventProceeded) {
-        return;
-      }
-
+    if (hasUpdated) {
       const popup = this.popupRef.value;
       if (!popup) {
         return;
@@ -291,6 +287,7 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
       if (this.popupRef.value !== popup || this.open) {
         return;
       }
+      popup.hidePopover?.();
       popup.hidden = true;
       this.emit('closed');
     }
@@ -301,44 +298,37 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
 
     document.addEventListener('pointerdown', this.onDocumentClick);
 
-    this.definedController.whenDefined().then(() => {
-      this.overflowAncestors = getOverflowAncestors(this.target);
-      this.overflowAncestors.forEach((ancestor) => {
-        ancestor.addEventListener('scroll', this.onWindowScroll);
-      });
-
-      // trigger 尺寸变化时，重新调整 tooltip 的位置
-      this.observeResize = observeResize(this.target, () => {
-        this.updatePositioner();
-      });
-    });
+    this.definedController.whenDefined().then(() => this.bindTarget());
   }
 
   public override disconnectedCallback(): void {
-    super.disconnectedCallback();
-
+    this.open = false;
+    this.unbindTarget();
     document.removeEventListener('pointerdown', this.onDocumentClick);
-
-    this.overflowAncestors?.forEach((ancestor) => {
-      ancestor.removeEventListener('scroll', this.onWindowScroll);
-    });
-
-    this.observeResize?.unobserve();
+    super.disconnectedCallback();
   }
 
-  protected override firstUpdated(changedProperties: PropertyValues): void {
-    super.firstUpdated(changedProperties);
+  protected override willUpdate(changed: PropertyValues) {
+    if (
+      this.disabled ||
+      !this.isConnected ||
+      (this.hasUpdated && !this.target)
+    ) {
+      window.clearTimeout(this.hoverTimeout);
+      this.open = false;
+      return;
+    }
 
-    this.definedController.whenDefined().then(() => {
-      const target = this.target;
-
-      target.addEventListener('focus', this.onFocus);
-      target.addEventListener('blur', this.onBlur);
-      target.addEventListener('pointerdown', this.onClick);
-      target.addEventListener('keydown', this.onKeydown);
-      target.addEventListener('mouseenter', this.onMouseEnter);
-      target.addEventListener('mouseleave', this.onMouseLeave);
-    });
+    // 在属性反射和动画开始前处理取消，保持 open 与实际显示状态一致。
+    if (
+      this.hasUpdated &&
+      changed.has('open') &&
+      changed.get('open') !== this.open
+    ) {
+      const event = this.open ? 'open' : 'close';
+      if (!this.emit(event, { cancelable: true }))
+        this.open = changed.get('open');
+    }
   }
 
   protected override render(): TemplateResult {
@@ -347,8 +337,17 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
       (this.headline || this.hasSlotController.test('headline'));
     const hasAction = this.isRich() && this.hasSlotController.test('action');
 
-    return html`<slot></slot>
-      <div ${ref(this.popupRef)} part="popup" class="popup" hidden>
+    return html`<slot @slotchange=${this.bindTarget}></slot>
+      <div
+        ${ref(this.popupRef)}
+        part="popup"
+        class="popup"
+        popover="manual"
+        hidden
+        @mouseenter=${this.onPopupEnter}
+        @mouseleave=${this.onPopupLeave}
+        @keydown=${this.onKeydown}
+      >
         ${when(
           hasHeadline,
           () =>
@@ -370,26 +369,51 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
     return this.variant === 'rich';
   }
 
-  /**
-   * 请求关闭 tooltip。鼠标未悬浮在 tooltip 上时，直接关闭；否则等鼠标移走再关闭
-   */
-  private requestClose() {
-    if (!this.hoverController.isHover) {
-      this.open = false;
-      return;
-    }
+  private unbindTarget() {
+    window.clearTimeout(this.hoverTimeout);
+    this.listeners?.abort();
+    this.observeResize?.unobserve();
+    this.observeResize = undefined;
+    this.boundTarget = undefined;
+  }
 
-    this.hoverController.onMouseLeave(() => {
-      if (this.hasTrigger('hover')) {
-        // 同时使用 hover focus 时，leave 比 focus 先触发，导致 leave 后触发 focus，而显示 tooltip
-        // 所以延迟执行 leave
-        this.hoverTimeout = window.setTimeout(() => {
-          this.open = false;
-        }, this.closeDelay || 50);
-      } else {
-        this.open = false;
-      }
-    }, true);
+  private bindTarget() {
+    if (!this.isConnected) return;
+    const target = this.target;
+    if (this.boundTarget === target) return;
+    if (this.boundTarget) this.open = false;
+    this.unbindTarget();
+    if (!target) return;
+
+    this.boundTarget = target;
+    this.listeners = new AbortController();
+    const { signal } = this.listeners;
+    target.addEventListener('focus', this.onFocus, { signal });
+    target.addEventListener('blur', this.onBlur, { signal });
+    target.addEventListener('pointerdown', this.onClick, { signal });
+    target.addEventListener('keydown', this.onKeydown, { signal });
+    target.addEventListener('mouseenter', this.onMouseEnter, { signal });
+    target.addEventListener('mouseleave', this.onMouseLeave, { signal });
+    for (const ancestor of getOverflowAncestors(target)) {
+      ancestor.addEventListener('scroll', this.onWindowScroll, { signal });
+    }
+    window.addEventListener('resize', this.onWindowScroll, { signal });
+    this.observeResize = observeResize(target, () => this.updatePositioner());
+  }
+
+  private onPopupEnter() {
+    window.clearTimeout(this.hoverTimeout);
+  }
+
+  private onPopupLeave() {
+    if (this.hasTrigger('hover')) this.onMouseLeave();
+    else if (this.hasTrigger('focus') && !this.matches(':focus-within'))
+      this.open = false;
+  }
+
+  private requestClose() {
+    if (!this.popupRef.value?.matches(':hover, :focus-within'))
+      this.open = false;
   }
 
   private hasTrigger(trigger: string): boolean {
@@ -398,10 +422,8 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
   }
 
   private onFocus() {
-    if (this.disabled || this.open || !this.hasTrigger('focus')) {
-      return;
-    }
-
+    if (this.disabled || !this.hasTrigger('focus')) return;
+    window.clearTimeout(this.hoverTimeout);
     this.open = true;
   }
 
@@ -433,18 +455,20 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
     }
 
     e.stopPropagation();
-    this.requestClose();
+    window.clearTimeout(this.hoverTimeout);
+    this.open = false;
   }
 
   private onMouseEnter() {
+    window.clearTimeout(this.hoverTimeout);
     if (this.disabled || this.open || !this.hasTrigger('hover')) {
       return;
     }
 
     if (this.openDelay) {
-      window.clearTimeout(this.hoverTimeout);
       this.hoverTimeout = window.setTimeout(() => {
-        this.open = true;
+        if (this.isConnected && !this.disabled && this.hasTrigger('hover'))
+          this.open = true;
       }, this.openDelay);
     } else {
       this.open = true;
@@ -486,13 +510,16 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
   }
 
   private updatePositioner(): void {
-    const $popup = $(this.popupRef.value!);
+    const target = this.target;
+    if (!this.open || !this.isConnected || !target || !this.popupRef.value)
+      return;
+    const $popup = $(this.popupRef.value);
 
     const targetMargin = this.isRich() ? 0 : 4; // 触发目标和 popup 之间的间距
     const popupMargin = 4; // popup 和视口之间的间距
 
     // 触发目标的位置和宽高
-    const targetRect = this.target.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
     const targetTop = targetRect.top;
     const targetLeft = targetRect.left;
     const targetHeight = targetRect.height;
@@ -623,6 +650,17 @@ export class Tooltip extends MduiElement<TooltipEventMap> {
             break;
         }
         break;
+    }
+
+    if (this.placement === 'auto') {
+      top = Math.max(
+        popupMargin,
+        Math.min(top, window.innerHeight - popupHeight - popupMargin),
+      );
+      left = Math.max(
+        popupMargin,
+        Math.min(left, window.innerWidth - popupWidth - popupMargin),
+      );
     }
 
     $popup.css({

@@ -1,0 +1,177 @@
+:host {
+  --container-color: rgb(var(--mdui-color-surface-container-high));
+  --shape-corner: var(--mdui-shape-corner-full);
+  --results-max-height: 60dvh;
+
+  display: block;
+  width: 100%;
+  height: var(--bar-height);
+  text-align: start;
+  .px(--bar-height, 56);
+  .max-width(720);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.view {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  .color(on-surface);
+  .typescale(body-large);
+}
+
+:host([open]:not([open="false" i])) .view {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  width: 100%;
+  height: 100%;
+  overscroll-behavior: contain;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  .background-color(scrim, 32%);
+}
+
+.surface {
+  display: flex;
+  flex-direction: column;
+}
+
+.scrim + .surface {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: var(--width);
+  max-height: calc(100% - var(--top));
+  .px(gap, 4);
+}
+
+[part="bar"] {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--bar-height);
+  background-color: var(--container-color);
+  border-radius: var(--shape-corner);
+  .padding(0, 8);
+  .px(gap, 4);
+}
+
+slot[name="icon"] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  .width(40);
+}
+
+:host(:dir(rtl)) mdui-icon-arrow-back {
+  transform: scaleX(-1);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  color: inherit;
+  background: none;
+  font: inherit;
+  appearance: none;
+}
+
+input::placeholder {
+  .color(on-surface-variant);
+}
+
+input::-webkit-search-cancel-button {
+  display: none;
+}
+
+[part="results"] {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: var(--results-max-height);
+  background: var(--container-color);
+  .shape-corner(medium);
+  .elevation(3);
+}
+
+mdui-list {
+  .padding(8);
+}
+
+.empty {
+  .padding(16);
+  .color(on-surface-variant);
+}
+
+.view[fullscreen] .surface {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem env(safe-area-inset-bottom);
+  .background-color(surface-container-low);
+
+  [part="results"] {
+    flex: 1;
+    max-height: none;
+    box-shadow: none;
+  }
+}
+
+:host([variant="divided"]) .scrim + .surface {
+  overflow: hidden;
+  gap: 0;
+  background: var(--container-color);
+  .shape-corner(extra-large);
+  .elevation(3);
+
+  [part="bar"],
+  [part="results"] {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  [part="results"] {
+    .border-top(1px, solid, outline-variant);
+  }
+}
+
+:host([variant="divided"]) .view[fullscreen] .surface {
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  border-radius: 0;
+
+  [part="bar"] {
+    .height(72);
+  }
+}
+
+:host([disabled]:not([disabled="false" i])) .view {
+  pointer-events: none;
+  opacity: 0.38;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [part="results"] {
+    animation: reveal var(--mdui-motion-duration-medium2) var(--mdui-motion-easing-emphasized);
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(-0.5rem);
+    opacity: 0;
+  }
+}

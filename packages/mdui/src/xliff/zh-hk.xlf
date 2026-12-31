@@ -10,6 +10,22 @@
   <source>Copied</source>
   <target>已複製</target>
 </trans-unit>
+<trans-unit id="components.search.back">
+  <source>Back</source>
+  <target>返回</target>
+</trans-unit>
+<trans-unit id="components.search.clear">
+  <source>Clear search</source>
+  <target>清除搜尋</target>
+</trans-unit>
+<trans-unit id="components.search.placeholder">
+  <source>Search</source>
+  <target>搜尋</target>
+</trans-unit>
+<trans-unit id="components.search.empty">
+  <source>No suggestions</source>
+  <target>沒有建議</target>
+</trans-unit>
 <trans-unit id="components.textField.patternError">
   <source>Please match the requested format.</source>
   <target>請符合要求的格式。</target>

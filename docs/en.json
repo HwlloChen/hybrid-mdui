@@ -484,17 +484,45 @@
       },
       "disabled": {
         "description": "Disables the card."
+      },
+      "headline": {
+        "description": "Card heading. The headline slot takes precedence."
+      },
+      "subhead": {
+        "description": "Supporting line below the heading."
+      },
+      "padded": {
+        "description": "Add standard padding to the body."
+      },
+      "selectable": {
+        "description": "Toggle selection on activation. A link takes precedence."
+      },
+      "selected": {
+        "description": "Selected state."
       }
     },
     "events": {
       "focus": "Emitted when the card gains focus.",
-      "blur": "Emitted when the card loses focus."
+      "blur": "Emitted when the card loses focus.",
+      "change": "Fires when the user toggles selection."
     },
     "slots": {
-      "": "Card content."
+      "": "Card content.",
+      "media": "Top image or video.",
+      "avatar": "Leading avatar or icon.",
+      "headline": "Card heading. The headline slot takes precedence.",
+      "subhead": "Supporting line below the heading.",
+      "actions": "Actions outside the primary link."
     },
     "cssProperties": {
-      "--shape-corner": "The corner radius of the component. You can use a specific pixel value, but it is recommended to reference [design tokens](/en/docs/2/styles/design-tokens#shape-corner)."
+      "--shape-corner": "The corner radius of the component. You can use a specific pixel value, but it is recommended to reference [design tokens](/en/docs/2/styles/design-tokens#shape-corner).",
+      "--card-padding": "Heading and body padding.",
+      "--selected-color": "Selected background."
+    },
+    "cssParts": {
+      "header": "Heading area.",
+      "body": "Card content.",
+      "actions": "Actions outside the primary link."
     }
   },
   "mdui-checkbox": {
@@ -2474,6 +2502,93 @@
       "--handle-active-color": "Active handle color.",
       "--handle-length": "Handle length.",
       "--handle-width": "Handle thickness."
+    }
+  },
+  "mdui-search": {
+    "summary": "Search Component.",
+    "properties": {
+      "variant": {
+        "description": "Separate surfaces (contained) or one surface with a divider (divided)."
+      },
+      "viewMode": {
+        "description": "Automatically adapt to the viewport, stay docked or fill the screen."
+      },
+      "value": {
+        "description": "Current query."
+      },
+      "defaultValue": {
+        "description": "Value restored on form reset."
+      },
+      "name": {
+        "description": "Form field name."
+      },
+      "form": {
+        "description": "Associated form ID."
+      },
+      "placeholder": {
+        "description": "Hint shown when empty."
+      },
+      "label": {
+        "description": "Accessible name. Defaults to the placeholder."
+      },
+      "emptyText": {
+        "description": "Message when there are no matches."
+      },
+      "suggestions": {
+        "description": "Array of strings or SearchSuggestion objects. Replace it to update the list."
+      },
+      "filter": {
+        "description": "Filter suggestions by query."
+      },
+      "clearable": {
+        "description": "Show a clear button when the query is not empty."
+      },
+      "expandOnFocus": {
+        "description": "Expand on focus."
+      },
+      "disabled": {
+        "description": "Disable search."
+      },
+      "open": {
+        "description": "Whether the search view is open."
+      }
+    },
+    "methods": {
+      "focus": "Focus the input.",
+      "blur": "Remove focus.",
+      "expand": "Open the search view.",
+      "collapse": "Close the search view.",
+      "clear": "Clear the query and return focus to the input.",
+      "submit": "Submit the current query.",
+      "checkValidity": "Check validity.",
+      "reportValidity": "Show validation feedback.",
+      "setCustomValidity": "Set a custom validation message."
+    },
+    "slots": {
+      "": "Custom results when suggestions is not set.",
+      "icon": "Leading icon in the closed bar.",
+      "actions": "Trailing controls or avatar."
+    },
+    "events": {
+      "input": "User typed or cleared the query.",
+      "clear": "The user cleared the query.",
+      "submit": "Query submitted. Prevent the default to keep the view open.",
+      "suggestion-select": "A suggestion was chosen. Read event.detail.suggestion.",
+      "expand": "Search view opened.",
+      "collapse": "Search view closed."
+    },
+    "cssParts": {
+      "bar": "Search bar.",
+      "input": "Search input.",
+      "results": "Results panel.",
+      "back-button": "Back button.",
+      "clear-button": "Clear button."
+    },
+    "cssProperties": {
+      "--bar-height": "Height of the bar.",
+      "--container-color": "Bar and results background.",
+      "--shape-corner": "Corner radius of the bar.",
+      "--results-max-height": "Maximum height of the docked results."
     }
   }
 }

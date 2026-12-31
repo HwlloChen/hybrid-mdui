@@ -8,6 +8,11 @@
 
 .popup {
   position: fixed;
+  inset: auto;
+  margin: 0;
+  border: none;
+  overflow-wrap: anywhere;
+  color: inherit;
   display: flex;
   flex-direction: column;
   z-index: var(--z-index);
@@ -15,7 +20,8 @@
   .background-color(inverse-surface);
   .padding(0, 8);
   .min-width(28);
-  .max-width(320);
+
+  max-width: min(20rem, 100vw - 0.5rem);
 
   :host([variant="rich"]) & {
     border-radius: var(--shape-corner-rich);

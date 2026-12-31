@@ -185,3 +185,26 @@ The `disabled` attribute disables the tooltip.
   <mdui-button>button</mdui-button>
 </mdui-tooltip>
 ```
+
+### Replacing the trigger {#dynamic-trigger}
+
+The first eligible element in the default slot triggers the tooltip. A heading can precede it. Add or replace the button at any time. Returning to the button cancels a pending close, and disabling the tooltip cancels a pending open. Calling `preventDefault()` on an `open` or `close` event preserves the previous state.
+
+```html,example,expandable
+<mdui-tooltip variant="rich" content="Save this page to favorites">
+  <span slot="headline">Favorites</span>
+  <mdui-button>Save</mdui-button>
+</mdui-tooltip>
+<mdui-button variant="text">Replace button</mdui-button>
+<script>
+  const tip = document.querySelector('mdui-tooltip');
+  tip.nextElementSibling.onclick = () => {
+    const button = document.createElement('mdui-button');
+    button.textContent = 'Save';
+    button.variant = tip.lastElementChild.variant === 'tonal' ? 'filled' : 'tonal';
+    tip.lastElementChild.replaceWith(button);
+  };
+</script>
+```
+
+hybrid-mdui extends [MDUI 2 Tooltip](https://github.com/zdhxiong/mdui/blob/v2/packages/mdui/src/components/tooltip/index.ts) with `slotchange` to update listeners. Browsers supporting the [Popover API](https://developer.mozilla.org/docs/Web/API/Popover_API) display the tooltip in the top layer to avoid clipping by ancestors.

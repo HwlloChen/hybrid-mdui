@@ -91,8 +91,7 @@ function shell(applyAppearance) {
       </mdui-top-app-bar>
       <mdui-navigation-drawer class="drawer" close-on-esc close-on-overlay-click order="2">
         <div class="search-container" role="search">
-          <mdui-text-field class="search" type="search" variant="outlined" icon="search"
-            label="${search}" aria-label="${search}" clearable></mdui-text-field>
+          <mdui-search class="search" placeholder="${search}" empty-text="${t('未找到文档', 'No results')}"></mdui-search>
         </div>
         <mdui-list class="list"></mdui-list>
       </mdui-navigation-drawer>
@@ -111,12 +110,29 @@ function shell(applyAppearance) {
     if (!desktop && event.target.closest('mdui-list-item[href]'))
       drawer.open = false;
   };
-  field.oninput = () => navigate(field.value.trim());
-  field.onkeydown = (event) => {
-    if (event.key === 'Enter' && !event.isComposing && field.value.trim()) {
-      $('.drawer .list mdui-list-item[href]')?.click();
-    }
-  };
+  field.suggestions = order.map((slug) => ({
+    text: pages[slug].split('\n', 1)[0].slice(2),
+    value: slug,
+    group: groups[group(slug)][lang === 'en' ? 1 : 0],
+  }));
+  function goToPage(slug) {
+    field.value = '';
+    if (!desktop) drawer.open = false;
+    location.hash = link(slug);
+  }
+  field.addEventListener('suggestion-select', (event) =>
+    goToPage(event.detail.suggestion.value),
+  );
+  field.addEventListener('submit', (event) => {
+    const query = field.value.trim().toLowerCase();
+    const match = field.suggestions.find(
+      ({ text, value }) =>
+        text.toLowerCase().includes(query) ||
+        value.toLowerCase().includes(query),
+    );
+    if (match) goToPage(match.value);
+    else event.preventDefault();
+  });
   document.onkeydown = (event) => {
     if (
       event.key === '/' &&
@@ -137,27 +153,16 @@ function shell(applyAppearance) {
   bindAppearance(applyAppearance, t);
 }
 
-function navigate(query = '') {
+function navigate() {
   const list = $('.drawer .list');
-  const matches = order.filter((slug) =>
-    (pages[slug].split('\n', 1)[0] + ' ' + slug)
-      .toLowerCase()
-      .includes(query.toLowerCase()),
-  );
   const row = (
     slug,
   ) => `<mdui-list-item rounded href="${link(slug)}" ${slug === path ? 'active aria-current="page"' : ''}>
     ${label(slug, 'span slot="end-icon"')}</mdui-list-item>`;
-  if (query) {
-    list.innerHTML =
-      matches.map(row).join('') ||
-      `<mdui-list-subheader>${t('未找到文档', 'No results')}</mdui-list-subheader>`;
-    return;
-  }
   list.innerHTML = `<mdui-collapse value="${group(path)}" accordion>
     ${Object.entries(groups)
       .map(([key, [zh, en, icon]]) => {
-        const items = matches.filter((slug) => group(slug) === key);
+        const items = order.filter((slug) => group(slug) === key);
         if (!items.length) return '';
         return `<mdui-collapse-item value="${key}">
         <mdui-list-item slot="header" rounded icon="${icon}">${t(zh, en)}
@@ -272,7 +277,7 @@ function article(source, api) {
     frame.dataset.example =
       sharedStyles.join('\n') + examples[slot.dataset.slot];
     frame.dataset.min =
-      /dialog|layout|navigation|menu|dropdown|select|snackbar|split-button|app-bar|functions/.test(
+      /dialog|layout|navigation|menu|dropdown|select|snackbar|split-button|app-bar|functions|search/.test(
         path,
       )
         ? 320
